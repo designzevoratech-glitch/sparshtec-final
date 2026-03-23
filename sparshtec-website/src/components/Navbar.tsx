@@ -24,24 +24,15 @@ export default function Navbar() {
         <>
             <nav
                 className={`fixed top-0 w-full z-50 transition-all duration-500 border-b ${scrolled
-                        ? 'bg-[#06101A]/90 backdrop-blur-md border-[#1A2F42]/80 py-4'
-                        : 'bg-transparent border-transparent py-8'
+                    ? 'bg-[#06101A]/90 backdrop-blur-md border-[#1A2F42]/80 py-4'
+                    : 'bg-transparent border-transparent py-8'
                     }`}
             >
                 <div className="max-w-[1600px] mx-auto px-6 md:px-12 flex justify-between items-center">
 
-                    <Link href="/" className="flex items-center gap-4 group">
-                        <div className="w-8 h-8 flex items-center justify-center border border-[#C75B1A] group-hover:bg-[#C75B1A] transition-colors">
-                            <div className="w-2 h-2 bg-[#C75B1A] group-hover:bg-[#06101A] transition-colors" />
-                        </div>
-                        <div className="flex flex-col">
-                            <span className="font-heading font-extrabold text-xl md:text-2xl text-white tracking-widest uppercase leading-none">
-                                SPARSHTec
-                            </span>
-                            <span className="font-mono text-[9px] text-[#5A7A96] tracking-[0.3em] uppercase mt-1">
-                                Automation
-                            </span>
-                        </div>
+                    <Link href="/" className="flex items-center group origin-left hover:scale-105 transition-transform duration-500">
+                        {/* Pointing to the dynamically cropped, background-removed logo */}
+                        <img src="/assets/logo_transparent.png" alt="Sparshtec Logo" className="h-[35px] md:h-[45px] w-auto drop-shadow-lg" />
                     </Link>
 
                     {/* Desktop Nav */}

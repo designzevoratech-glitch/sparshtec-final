@@ -144,11 +144,11 @@ export default function AerospacePage() {
                 </div>
             </section>
 
-            {/* 3. PINNED INTERACTIVE SCRUB SECTION */}
+            {/* 3. PINNED INTERACTIVE SCRUB SECTION - STICKY BOX LAYOUT */}
             <section className="bg-background relative border-t border-[#1A2F42]">
                 <div className="max-w-[1600px] mx-auto flex flex-col lg:flex-row items-start px-6 lg:px-20 py-32 gap-20">
 
-                    {/* LEFT: Pinned Visual Anchor */}
+                    {/* LEFT: Pinned Visual Anchor (JET ENGINE BOX) */}
                     <div className="w-full lg:w-1/2 sticky top-40 h-[70vh] min-h-[500px] bg-black border border-[#1A2F42] overflow-hidden rounded-sm order-2 lg:order-1 relative group">
                         <InteractiveModels activeSection={activeSection} />
                         <div className="absolute inset-0 bg-gradient-to-t from-[#06101A] via-transparent to-[#06101A]/40 pointer-events-none" />
@@ -156,16 +156,16 @@ export default function AerospacePage() {
 
                         {/* HUD Interactive Overlay */}
                         <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-                            <div className="hud-reticle w-[300px] h-[300px] border border-accent/30 rounded-full border-dashed" />
+                            <div className="hud-reticle w-[300px] h-[300px] border border-accent/20 rounded-full border-dashed animate-spin-slow" />
                             <div className="w-2 h-2 bg-accent rounded-full absolute animate-ping" />
                             <div className="absolute bottom-10 left-10 font-mono text-[9px] text-accent tracking-[0.3em]">
-                                SIMULATION_ACTIVE <br /> <span className="text-[#5A7A96]">TOLERANCE_0.002mm</span>
+                                SIMULATION_ACTIVE <br /> <span className="text-[#5A7A96]">JET_CORE_LOCKED</span>
                             </div>
                         </div>
                     </div>
 
                     {/* RIGHT: Scrolling Data Nodes */}
-                    <div className="w-full lg:w-1/2 pt-10 lg:pt-40 lg:pb-80 flex flex-col gap-40 order-1 lg:order-2">
+                    <div className="w-full lg:w-1/2 pt-10 lg:pt-40 lg:pb-80 flex flex-col gap-80 order-1 lg:order-2">
                         {[
                             { title: "Primary Structure Design", desc: "Wing, fuselage, empennage design using CATIA V5, strictly adhering to FAR/CS-25 standard architectures." },
                             { title: "Structural Analysis", desc: "Complex static, fatigue, and damage tolerance validation using ANSYS and NASTRAN for infinite lifecycle limits." },
@@ -174,10 +174,10 @@ export default function AerospacePage() {
                             { title: "PLM & Configuration", desc: "Managing massive engineering changes (ECR/ECO) seamlessly via enterprise Teamcenter and ENOVIA backbones." },
                             { title: "UAV Defense Platforms", desc: "Maximum lightweight design and rapid validation cycles tailored for specialized autonomous defense platforms." }
                         ].map((service, i) => (
-                            <div key={i} className="scrub-panel opacity-20 scale-95 transform-origin-left relative pl-10">
+                            <div key={i} className="scrub-panel opacity-20 transform-origin-left relative pl-10">
                                 {/* Vertical connection line */}
                                 <div className="absolute left-0 top-0 w-[1px] h-full bg-[#1A2F42]" />
-                                <div className="absolute left-[-4px] top-4 w-2 h-2 bg-accent" />
+                                <div className="absolute left-[-4px] top-6 w-2 h-2 bg-accent" />
 
                                 <div className="font-mono text-xs text-accent tracking-[0.3em] font-bold mb-6 block">SEC_0{i + 1}</div>
                                 <h3 className="font-heading font-extrabold uppercase tracking-tight text-5xl md:text-6xl text-white mb-8 border-b border-[#1A2F42] pb-8">{service.title}</h3>

@@ -105,12 +105,18 @@ export default function Home() {
 
       // 5. Huge Number Counters
       gsap.utils.toArray<HTMLElement>('.stat-counter').forEach(el => {
-        const trg = Number(el.dataset.target)
+        const targetStr = el.dataset.target || "0"
+        const trg = Number(targetStr)
+        const isFloat = targetStr.includes('.')
+        const decimals = isFloat ? targetStr.split('.')[1].length : 0
+
         ScrollTrigger.create({
           trigger: el, start: 'top 80%',
           onEnter: () => gsap.to({ v: 0 }, {
             v: trg, duration: 3, ease: 'power3.out',
-            onUpdate: function () { el.innerText = Math.floor(this.targets()[0].v).toString() }
+            onUpdate: function () {
+              el.innerText = this.targets()[0].v.toFixed(decimals)
+            }
           })
         })
       })

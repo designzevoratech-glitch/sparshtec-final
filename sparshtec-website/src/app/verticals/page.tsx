@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import Image from 'next/image'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
@@ -8,6 +8,7 @@ import Verticals3D from '@/components/Verticals3D'
 
 export default function VerticalsPage() {
     const containerRef = useRef<HTMLDivElement>(null)
+    const [activeSection, setActiveSection] = useState(0)
 
     useEffect(() => {
         if (typeof window === 'undefined') return
@@ -61,15 +62,17 @@ export default function VerticalsPage() {
         const ctx = gsap.context(() => {
 
             // Image Parallax
-            gsap.utils.toArray<HTMLImageElement>('.parallax-img').forEach((img) => {
+            gsap.utils.toArray<HTMLImageElement>('.parallax-img').forEach((img, i) => {
                 gsap.to(img, {
                     y: '-15%',
                     ease: 'none',
                     scrollTrigger: {
                         trigger: img.parentElement,
-                        start: 'top bottom',
-                        end: 'bottom top',
-                        scrub: true
+                        start: 'top 50%',
+                        end: 'bottom 50%',
+                        scrub: true,
+                        onEnter: () => setActiveSection(i),
+                        onEnterBack: () => setActiveSection(i)
                     }
                 })
             })
@@ -150,13 +153,17 @@ export default function VerticalsPage() {
     )
 
     return (
-        <div ref={containerRef} className="bg-background">
+        <div ref={containerRef} className="bg-transparent relative">
+
+            {/* MASSIVE FIXED 3D BACKGROUND */}
+            <div className="fixed inset-0 z-[-1] h-screen w-full pointer-events-none bg-[#06101A]">
+                <Verticals3D activeSection={activeSection} />
+                <div className="absolute inset-0 bg-[#06101A]/80 pointer-events-none mix-blend-multiply" />
+            </div>
+
             {/* MASSIVE HEADER SECTION */}
             <section className="h-[80vh] min-h-[600px] relative flex items-end pb-32">
-                <div className="absolute inset-0 bg-[#06101A] overflow-hidden">
-                    <Verticals3D />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#06101A] via-[#06101A]/40 to-[#06101A]/80 pointer-events-none" />
-                </div>
+                <div className="absolute inset-0 bg-gradient-to-t from-[#06101A] via-transparent to-[#06101A]/80 pointer-events-none" />
 
                 <div className="px-6 md:px-20 max-w-7xl mx-auto w-full z-10 relative">
                     <div className="font-mono text-accent text-[10px] tracking-[0.2em] uppercase mb-8 flex items-center gap-3">
