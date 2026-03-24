@@ -9,17 +9,18 @@ import * as THREE from 'three'
 function RealJetEngine({ activeSection, flashValue }: { activeSection: number, flashValue?: number }) {
     const { scene } = useGLTF('/assets/real_engine.glb')
     const groupRef = useRef<THREE.Group>(null)
-    const sectionStartTime = useRef(0)
+    const sectionTimeAccumulated = useRef(0)
     const lastSection = useRef(activeSection)
 
     useFrame((state, delta) => {
         if (!groupRef.current) return
 
         if (lastSection.current !== activeSection) {
-            sectionStartTime.current = state.clock.elapsedTime
+            sectionTimeAccumulated.current = 0
             lastSection.current = activeSection
         }
-        const sectionTime = state.clock.elapsedTime - sectionStartTime.current
+        sectionTimeAccumulated.current += delta
+        const sectionTime = sectionTimeAccumulated.current
 
         // Multi-Step Zoom Logic for "Show What's Next"
         let targetScale = 0.0065 // Base scale
@@ -95,8 +96,8 @@ function RealJetEngine({ activeSection, flashValue }: { activeSection: number, f
                         // Phase 4: Assemble (Stay Assembled)
                         const p = Math.min(1, (sequenceTime - 6) / 1.5)
                         // Staggered assembly
-                        const stagger = (mesh.id % 50) * 0.005
-                        const stp = Math.max(0, Math.min(1, p - stagger))
+                        const stagger = (mesh.id % 50) * 0.005 // max 0.245
+                        const stp = Math.max(0, Math.min(1, (p - stagger) / (1 - 0.25))) // Normalize so all reach 1 at p=1
                         mesh.position.lerpVectors(mesh.userData.explodedPos, mesh.userData.originalPos, stp)
                         mesh.rotation.copy(mesh.userData.originalRot)
                     }
