@@ -19,7 +19,7 @@ export default function Home() {
     gsap.registerPlugin(ScrollTrigger)
 
     const ctx = gsap.context(() => {
-      // 1. HERO ANIMATION - Scale down and fade out on scroll (on.energy style)
+      // 1. HERO ANIMATION
       gsap.fromTo('.hero-line',
         { y: '100%', opacity: 0 },
         { y: '0%', opacity: 1, duration: 1.2, stagger: 0.15, ease: 'power4.out', delay: 0.2 }
@@ -38,7 +38,7 @@ export default function Home() {
         }
       })
 
-      // 2. SCRUB TEXT - Fade in/out exactly tied to scrollbar
+      // 2. SCRUB TEXT REVEALS
       scrubTexts.current.forEach((text) => {
         if (!text) return
         gsap.fromTo(text,
@@ -49,13 +49,12 @@ export default function Home() {
             scrollTrigger: {
               trigger: text,
               start: 'top 85%',
-              end: 'top 30%', // Fades in fully by 30% from top
+              end: 'top 30%',
               scrub: 1,
             }
           }
         )
 
-        // Fade out as it leaves the top
         gsap.to(text, {
           opacity: 0,
           y: -50,
@@ -81,7 +80,7 @@ export default function Home() {
             trigger: domainsContainer,
             pin: true,
             start: 'top top',
-            end: '+=2000', // How long the scroll lasts
+            end: '+=2000',
             scrub: 1,
             invalidateOnRefresh: true
           }
@@ -218,11 +217,7 @@ export default function Home() {
             { title: "Ind 4.0 / IoT", tag: "Connectivity", img: "/assets/v-iot.jpg", count: "04" },
           ].map((v, i) => (
             <Link href="/verticals" key={i} className="group relative w-[80vw] md:w-[50vw] lg:w-[450px] h-[80%] shrink-0 flex items-center justify-center">
-
-              {/* Outer Glow & Border Frame */}
               <div className="absolute inset-0 border border-[#1A2F42] group-hover:border-accent/50 transition-colors duration-500 rounded-sm overflow-hidden bg-[#06101A]" />
-
-              {/* The Image inside */}
               <div className="absolute inset-[10px] overflow-hidden rounded-sm bg-black">
                 <Image
                   src={v.img}
@@ -231,18 +226,12 @@ export default function Home() {
                   className="object-cover opacity-50 mix-blend-luminosity grayscale group-hover:grayscale-0 group-hover:mix-blend-normal group-hover:opacity-80 transition-all duration-700 group-hover:scale-110"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#06101A] via-[#06101A]/20 to-transparent" />
-
-                {/* Tech Grid Overlay */}
                 <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCI+PGRlZnM+PHBhdHRlcm4gaWQ9ImdyaWQiIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCIgcGF0dGVyblVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+PHBhdGggZD0iTSA0MCAwIEwgMCAwIDAgNDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0icmdiYSgxNCwgMTA3LCAxNDAsIDAuMSkiIHN0cm9rZS13aWR0aD0iMSIvPjwvcGF0dGVybj48L2RlZnM+PHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsbD0idXJsKCNncmlkKSIvPjwvc3ZnPg==')] opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none" />
               </div>
-
-              {/* Data Node Counters */}
               <div className="absolute top-8 left-8 flex items-center gap-3">
                 <div className="w-2 h-2 rounded-full bg-accent group-hover:animate-ping" />
                 <span className="font-mono text-xs text-white tracking-[0.2em] font-bold">SEC_{v.count}</span>
               </div>
-
-              {/* Floating Glass Panel */}
               <div className="absolute -bottom-6 w-[90%] left-1/2 -translate-x-1/2 bg-[#06101A]/80 backdrop-blur-xl border border-[#1A2F42] p-6 group-hover:-translate-y-4 group-hover:border-accent/40 transition-all duration-500 shadow-2xl">
                 <div className="font-mono text-[9px] text-[#5A7A96] uppercase tracking-widest mb-2 flex justify-between items-center">
                   <span>{v.tag}</span>
@@ -254,13 +243,11 @@ export default function Home() {
               </div>
             </Link>
           ))}
-
           <div className="w-[40vw] md:w-[20vw] shrink-0 h-full flex items-center justify-center">
             <Link href="/verticals" className="text-sm font-mono text-accent uppercase tracking-widest hover:text-white transition-colors flex items-center gap-4">
               View all capabilities <span className="text-3xl">→</span>
             </Link>
           </div>
-
         </div>
       </section>
 
@@ -270,30 +257,87 @@ export default function Home() {
           <p className="font-mono text-[10px] text-accent uppercase tracking-[0.3em]">Trusted Partners in Precision</p>
         </div>
 
-        <div className="flex w-max animate-marquee gap-32 whitespace-nowrap opacity-40 hover:opacity-100 transition-opacity duration-700">
+        <div className="flex w-max animate-marquee gap-24 whitespace-nowrap opacity-40 hover:opacity-100 transition-opacity duration-700 items-center">
           {[...Array(5)].map((_, i) => (
-            <div key={i} className="flex items-center gap-32 font-heading font-extrabold text-5xl md:text-7xl text-white uppercase tracking-tighter">
-              <span className="hover:text-accent transition-colors cursor-default">Kennametal</span>
-              <span className="hover:text-[#5A7A96] transition-colors cursor-default">Saint Gobain</span>
-              <span className="hover:text-accent transition-colors cursor-default">Weir Minerals</span>
+            <div key={i} className="flex items-center gap-24 font-heading font-extrabold text-white uppercase tracking-tighter">
+              <Link href="https://www.kennametal.com" target="_blank" className="group/logo relative block">
+                <img 
+                  src="/assets/partner_kennametal.jpg" 
+                  alt="Kennametal" 
+                  className="h-12 md:h-16 w-auto grayscale group-hover/logo:grayscale-0 transition-all duration-500 hover:scale-105" 
+                />
+              </Link>
+              <Link href="https://www.seva.fr" target="_blank" className="group/logo relative block mx-12">
+                <img 
+                  src="/assets/partner_seva.jpg" 
+                  alt="Saint-Gobain SEVA" 
+                  className="h-12 md:h-16 w-auto grayscale group-hover/logo:grayscale-0 transition-all duration-500 hover:scale-105" 
+                />
+              </Link>
+              <Link href="https://www.global.weir" target="_blank" className="group/logo relative block">
+                <img 
+                  src="/assets/partner_weir.jpg" 
+                  alt="Weir Minerals" 
+                  className="h-12 md:h-16 w-auto grayscale group-hover/logo:grayscale-0 transition-all duration-500 hover:scale-105" 
+                />
+              </Link>
             </div>
           ))}
         </div>
       </section>
 
-      {/* 5. SEC: CALL TO ACTION */}
-      <section className="py-48 px-6 md:px-20 bg-surface text-center relative overflow-hidden border-t border-[#1A2F42] z-20">
-        <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[800px] h-[500px] bg-accent/5 blur-[120px] rounded-full pointer-events-none" />
-        <div className="max-w-4xl mx-auto relative z-10">
-          <h2 ref={addScrubText} className="font-heading font-bold text-[clamp(60px,10vw,140px)] leading-[0.9] text-white uppercase tracking-tight mb-12">
-            Ready to<br /><span className="text-[#5A7A96]">Build?</span>
-          </h2>
-          <p ref={addTextRef} className="font-body text-[#5A7A96] text-xl md:text-2xl font-light mb-16 max-w-2xl mx-auto">
-            Bring us your hardest automation challenge. We design. We build. We deliver.
-          </p>
-          <Link href="/contact" className="group inline-flex items-center gap-4 bg-white text-background hover:bg-accent hover:text-white px-10 py-5 font-mono text-xs uppercase tracking-widest transition-all duration-300 shadow-xl">
-            Let&apos;s talk engineering
-          </Link>
+      {/* 5. SEC: VALUE & CALL TO ACTION (CENTERED STACKED LAYOUT PER SKETCH) */}
+      <section className="py-48 px-6 md:px-20 bg-surface relative overflow-hidden border-t border-[#1A2F42] z-20">
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[1200px] h-[700px] bg-accent/5 blur-[180px] rounded-full pointer-events-none" />
+        
+        <div className="max-w-6xl mx-auto text-center relative z-10">
+          
+          {/* Top Part: Value Proposition */}
+          <div className="mb-24">
+            <div className="font-mono text-accent text-[10px] md:text-[11px] tracking-[0.4em] uppercase mb-8">
+               Delivering Measurable Values
+            </div>
+            <h2 className="font-heading font-bold text-6xl md:text-8xl lg:text-[120px] text-white uppercase tracking-tighter leading-[0.8] mb-20 px-4">
+              Delivering <br className="hidden md:block" /> <span className="text-accent underline decoration-1 underline-offset-[15px]">Measurable</span> Value.
+            </h2>
+            
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-16 text-center mb-16 px-4">
+              {[
+                { title: "Turnaround", desc: "Accelerating cycles" },
+                { title: "Quality", desc: "Aerospace standards" },
+                { title: "Optimization", desc: "Weight & Cost focus" },
+                { title: "Risk", desc: "Mitigation priority" }
+              ].map((v, i) => (
+                <div key={i} className="group flex flex-col items-center">
+                  <div className="w-8 h-[1px] bg-accent/30 group-hover:w-full transition-all duration-700 mb-6" />
+                  <h4 className="font-heading font-bold text-white text-lg lg:text-xl uppercase mb-3 transition-colors group-hover:text-accent">{v.title}</h4>
+                  <p className="font-body text-[#5A7A96] text-[13px] font-light leading-tight opacity-70 group-hover:opacity-100 transition-opacity">{v.desc}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Middle Separator Line */}
+          <div className="w-full h-[1px] bg-gradient-to-r from-transparent via-[#1A2F42] to-transparent mb-24" />
+
+          {/* Bottom Part: CTA */}
+          <div className="flex flex-col items-center">
+            <p className="font-body text-[#5A7A96] text-xl md:text-2xl font-light mb-16 max-w-2xl mx-auto leading-relaxed">
+              Bring us your hardest automation challenge. <br className="hidden md:block" /> 
+              <span className="text-white/60">We design. We build. We deliver.</span>
+            </p>
+            
+            <Link href="/contact" className="group relative overflow-hidden bg-white text-background hover:bg-accent hover:text-white px-14 py-6 font-mono text-xs uppercase tracking-[0.3em] font-bold transition-all duration-500 shadow-[0_0_50px_rgba(255,255,255,0.05)] rounded-sm">
+              <span className="relative z-10">Let&apos;s talk engineering</span>
+              <div className="absolute inset-0 bg-accent translate-y-full group-hover:translate-y-0 transition-transform duration-500" />
+            </Link>
+
+            {/* Engagement Models Subtext/Link */}
+            <div className="mt-12">
+               <span className="font-mono text-[9px] text-[#5A7A96] uppercase tracking-[0.2em] opacity-40">Flexible Engagement Models Available</span>
+            </div>
+          </div>
+
         </div>
       </section>
     </div>

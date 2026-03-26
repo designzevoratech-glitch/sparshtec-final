@@ -75,19 +75,19 @@ export default function AerospacePage() {
 
     return (
         <div ref={containerRef}>
-            {/* 1. HERO WITH WEBGL */}
-            <section className="h-[80vh] min-h-[600px] relative flex items-end pb-32 overflow-hidden">
+            {/* 1. HERO WITH WEBGL - REFINED ALIGNMENT */}
+            <section className="h-screen min-h-[700px] relative flex items-center justify-center pt-20 overflow-hidden">
                 <div className="absolute inset-0 z-0 overflow-hidden">
                     <Aerospace3D />
                     <div className="absolute inset-0 bg-gradient-to-t from-[#06101A] via-[#06101A]/30 to-[#06101A]/60 pointer-events-none" />
                 </div>
 
-                <div className="px-6 md:px-20 max-w-7xl mx-auto w-full relative z-10 pointer-events-none">
-                    <div className="font-mono text-accent text-[10px] tracking-[0.2em] uppercase mb-8 flex items-center gap-3">
+                <div className="px-6 md:px-20 max-w-7xl mx-auto w-full relative z-10 pointer-events-none text-center lg:text-left pt-32 md:pt-40">
+                    <div className="font-mono text-accent text-[10px] tracking-[0.2em] uppercase mb-8 flex items-center justify-center lg:justify-start gap-3">
                         <span className="w-6 h-[1px] bg-accent" /> AEROSPACE DIVISION
                     </div>
                     <div className="mix-blend-screen relative">
-                        <h1 className="font-heading font-extrabold text-[clamp(50px,9vw,140px)] leading-[0.85] text-white uppercase max-w-5xl tracking-tight drop-shadow-2xl">
+                        <h1 className="font-heading font-extrabold text-[clamp(40px,8vw,120px)] leading-[0.85] text-white uppercase max-w-5xl tracking-tight drop-shadow-2xl mx-auto lg:mx-0">
                             <span className="block text-white">Structural Excellence</span>
                             <span className="block text-transparent bg-clip-text bg-gradient-to-r from-[#5A7A96] to-accent">For The Sky.</span>
                         </h1>
@@ -157,7 +157,6 @@ export default function AerospacePage() {
                         {/* HUD Interactive Overlay */}
                         <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
                             <div className="hud-reticle w-[300px] h-[300px] border border-accent/20 rounded-full border-dashed animate-spin-slow" />
-                            <div className="w-2 h-2 bg-accent rounded-full absolute animate-ping" />
                             <div className="absolute bottom-10 left-10 font-mono text-[9px] text-accent tracking-[0.3em]">
                                 SIMULATION_ACTIVE <br /> <span className="text-[#5A7A96]">JET_CORE_LOCKED</span>
                             </div>

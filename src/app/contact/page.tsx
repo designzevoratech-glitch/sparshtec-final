@@ -59,7 +59,12 @@ export default function ContactPage() {
                     </div>
                     <div className="md:col-span-2">
                         <div className="font-mono text-[9px] uppercase tracking-widest text-white mb-2">Headquarters</div>
-                        <div className="text-lg">Bengaluru, India</div>
+                        <div className="text-lg leading-relaxed">
+                            #41-1, 3rd floor, Bull Temple Rd, <br />
+                            Sunkenahalli, Gandhi Bazaar, <br />
+                            Basavanagudi, Bengaluru, <br />
+                            Karnataka 560004
+                        </div>
                     </div>
                 </div>
             </div>

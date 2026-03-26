@@ -24,9 +24,17 @@ export default function Footer() {
                         <p className="font-body text-[#5A7A96] text-lg font-light leading-relaxed max-w-sm mb-8">
                             Based in Bengaluru, building robust automation and control systems for global aerospace and manufacturing clients.
                         </p>
-                        <div className="font-mono text-xs uppercase tracking-widest text-[#5A7A96] flex flex-col gap-2">
-                            <span className="text-white">Est. 2025</span>
-                            <span>India Headquarters</span>
+                        <div className="font-mono text-[10px] uppercase tracking-widest text-[#5A7A96] flex flex-col gap-3 mt-8">
+                            <span className="text-white flex items-center gap-2">
+                                <span className="w-1.5 h-1.5 rounded-full bg-accent" />
+                                India Headquarters
+                            </span>
+                            <span className="leading-relaxed">
+                                #41-1, 3rd floor, Bull Temple Rd, <br />
+                                Sunkenahalli, Gandhi Bazaar, <br />
+                                Basavanagudi, Bengaluru, <br />
+                                Karnataka 560004
+                            </span>
                         </div>
                     </div>
 

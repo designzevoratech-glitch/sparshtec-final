@@ -24,19 +24,19 @@ export default function Navbar() {
         <>
             <nav
                 className={`fixed top-0 w-full z-50 transition-all duration-500 border-b ${scrolled
-                    ? 'bg-[#06101A]/90 backdrop-blur-md border-[#1A2F42]/80 py-4'
-                    : 'bg-transparent border-transparent py-8'
+                    ? 'bg-[#06101A]/90 backdrop-blur-md border-[#1A2F42]/80 py-3'
+                    : 'bg-transparent border-transparent py-5'
                     }`}
             >
                 <div className="max-w-[1600px] mx-auto px-6 md:px-12 flex justify-between items-center">
 
                     <Link href="/" className="flex items-center group origin-left hover:scale-105 transition-transform duration-500">
-                        {/* Pointing to the dynamically cropped, background-removed logo */}
-                        <img src="/assets/logo_transparent.png" alt="Sparshtec Logo" className="h-[35px] md:h-[45px] w-auto drop-shadow-lg" />
+                        {/* Pointing to the new transparent background logo */}
+                        <img src="/assets/newlogo.png" alt="Sparshtec Logo" className="h-auto w-[200px] md:w-[320px] max-h-[70px] md:max-h-[100px] object-contain drop-shadow-lg" />
                     </Link>
 
-                    {/* Desktop Nav */}
-                    <div className="hidden lg:flex items-center gap-12 font-mono text-[11px] uppercase tracking-widest text-[#5A7A96]">
+                    {/* Desktop Nav - Scaled Up for Balance */}
+                    <div className="hidden lg:flex items-center gap-14 font-mono text-[13px] uppercase tracking-widest text-[#5A7A96]">
                         <Link href="/verticals" className="hover:text-white transition-colors">Verticals</Link>
                         <Link href="/aerospace" className="hover:text-white transition-colors">Aerospace</Link>
                         <Link href="/manufacturing" className="hover:text-white transition-colors">Manufacturing</Link>
@@ -45,7 +45,7 @@ export default function Navbar() {
                     </div>
 
                     <div className="hidden lg:block">
-                        <Link href="/contact" className="bg-[#C75B1A] hover:bg-white hover:text-black text-white px-8 py-4 font-mono text-[10px] uppercase tracking-[0.2em] transition-colors duration-300">
+                        <Link href="/contact" className="bg-[#C75B1A] hover:bg-white hover:text-black text-white px-10 py-5 font-mono text-[12px] uppercase tracking-[0.2em] transition-colors duration-300">
                             Get in touch
                         </Link>
                     </div>
