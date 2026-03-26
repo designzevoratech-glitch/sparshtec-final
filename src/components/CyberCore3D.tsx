@@ -1,6 +1,6 @@
 'use client'
 
-import { useRef } from 'react'
+import { useRef, useState, useEffect } from 'react'
 import { Canvas, useFrame } from '@react-three/fiber'
 import { OrbitControls, Environment, Float, Sparkles } from '@react-three/drei'
 import * as THREE from 'three'
@@ -57,32 +57,48 @@ function CoreGeometry() {
 }
 
 export default function CyberCore3D() {
+    const [isInView, setIsInView] = useState(false)
+    const containerRef = useRef<HTMLDivElement>(null)
+
+    useEffect(() => {
+        const observer = new IntersectionObserver(
+            ([entry]) => setIsInView(entry.isIntersecting),
+            { threshold: 0.1 }
+        )
+        if (containerRef.current) observer.observe(containerRef.current)
+        return () => observer.disconnect()
+    }, [])
+
     return (
-        <div className="absolute inset-0 z-0 h-[100%] w-full">
-            <Canvas
-                camera={{ position: [0, 0, 8], fov: 45 }}
-                gl={{ alpha: true, antialias: true }}
-            >
-                {/* Setup dark cinematic lighting */}
-                <ambientLight intensity={0.2} />
-                <directionalLight position={[10, 10, 5]} intensity={2} color="#EDF2F8" />
-                <pointLight position={[-10, -10, -10]} intensity={1.5} color="#0E6B8C" />
-                <pointLight position={[0, -5, 5]} intensity={2} color="#C75B1A" />
+        <div ref={containerRef} className="absolute inset-0 z-0 h-[100%] w-full">
+            {isInView ? (
+                <Canvas
+                    camera={{ position: [0, 0, 8], fov: 45 }}
+                    gl={{ alpha: true, antialias: true, powerPreference: 'low-power' }}
+                >
+                    {/* Setup dark cinematic lighting */}
+                    <ambientLight intensity={0.2} />
+                    <directionalLight position={[10, 10, 5]} intensity={2} color="#EDF2F8" />
+                    <pointLight position={[-10, -10, -10]} intensity={1.5} color="#0E6B8C" />
+                    <pointLight position={[0, -5, 5]} intensity={2} color="#C75B1A" />
 
-                {/* Core abstract geometry */}
-                <CoreGeometry />
+                    {/* Core abstract geometry */}
+                    <CoreGeometry />
 
-                {/* Mouse/Touch Interaction */}
-                <OrbitControls
-                    enableZoom={false}
-                    enablePan={false}
-                    autoRotate={true}
-                    autoRotateSpeed={0.5}
-                    maxPolarAngle={Math.PI / 1.5}
-                    minPolarAngle={Math.PI / 3}
-                />
-                <Environment preset="night" />
-            </Canvas>
+                    {/* Mouse/Touch Interaction */}
+                    <OrbitControls
+                        enableZoom={false}
+                        enablePan={false}
+                        autoRotate={true}
+                        autoRotateSpeed={0.5}
+                        maxPolarAngle={Math.PI / 1.5}
+                        minPolarAngle={Math.PI / 3}
+                    />
+                    <Environment preset="night" />
+                </Canvas>
+            ) : (
+                <div className="w-full h-full bg-[#06101A]/10" />
+            )}
         </div>
     )
 }

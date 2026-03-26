@@ -22,13 +22,14 @@ export default function NewsPage() {
 
     return (
         <>
-            <section className="h-[50vh] min-h-[400px] relative flex flex-col justify-end pb-24 border-b border-[#1A2F42] bg-background overflow-hidden">
+            <section className="h-[70vh] min-h-[500px] relative flex items-start justify-start pt-52 border-b border-[#1A2F42] bg-background overflow-hidden">
                 <div className="absolute inset-0 z-0">
                     <News3D />
+                    <div className="absolute inset-0 bg-gradient-to-b from-[#06101A] via-transparent to-transparent opacity-80 pointer-events-none" />
                     <div className="absolute inset-0 bg-gradient-to-t from-[#06101A] via-transparent to-[#06101A]/40 pointer-events-none" />
                 </div>
-                <div className="px-6 md:px-20 max-w-7xl w-full mx-auto relative z-10">
-                    <div className="font-mono text-accent text-[10px] tracking-[0.2em] uppercase mb-8 flex items-center gap-3">
+                <div className="px-6 md:px-20 max-w-7xl w-full mx-auto relative z-10 pointer-events-none text-left">
+                    <div className="font-mono text-accent text-[10px] tracking-[0.2em] uppercase mb-8 flex items-center justify-start gap-3">
                         <span className="w-6 h-[1px] bg-accent" /> INSIGHTS
                     </div>
                     <h1 className="font-heading font-extrabold text-[clamp(48px,8vw,100px)] leading-[0.9] text-white uppercase tracking-tight">

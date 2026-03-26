@@ -23,20 +23,21 @@ export default function TeamPage() {
 
     return (
         <>
-            <section className="h-[80vh] min-h-[600px] relative flex flex-col justify-end pb-32 overflow-hidden bg-background">
+            <section className="h-[90vh] min-h-[700px] relative flex items-start pt-52 overflow-hidden bg-background">
                 <div className="absolute inset-0 z-0 overflow-hidden">
                     <Team3D />
+                    <div className="absolute inset-0 bg-gradient-to-b from-[#06101A] via-transparent to-transparent opacity-80 pointer-events-none" />
                     <div className="absolute inset-0 bg-gradient-to-t from-[#06101A] via-[#06101A]/50 to-transparent pointer-events-none" />
                 </div>
 
-                <div className="px-6 md:px-20 max-w-7xl w-full mx-auto relative z-10">
-                    <div className="font-mono text-accent text-[10px] tracking-[0.2em] uppercase mb-8 flex items-center gap-3">
+                <div className="px-6 md:px-20 max-w-7xl w-full mx-auto relative z-10 pointer-events-none text-left">
+                    <div className="font-mono text-accent text-[10px] tracking-[0.2em] uppercase mb-8 flex items-center justify-start gap-3">
                         <span className="w-6 h-[1px] bg-accent" /> THE ARCHITECTS
                     </div>
                     <h1 className="font-heading font-extrabold text-[clamp(44px,8vw,120px)] leading-[0.9] text-white uppercase max-w-5xl tracking-tight">
                         Built By <span className="text-accent underline decoration-4 underline-offset-8">Veterans.</span>
                     </h1>
-                    <p className="font-body font-light text-xl text-[#5A7A96] mt-10 max-w-3xl">
+                    <p className="font-body font-light text-xl text-[#5A7A96] mt-10 max-w-3xl opacity-90">
                         IISc PhD, semiconductor, marine engineering and field robotics — completely unified.
                     </p>
                 </div>

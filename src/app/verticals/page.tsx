@@ -32,6 +32,10 @@ export default function VerticalsPage() {
         const observer = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
                 if (entry.isIntersecting) {
+                    // Update 3D Background Index
+                    const index = ['mechanical', 'spm', 'control', 'iot'].indexOf(entry.target.id)
+                    if (index !== -1) setActiveSection(index)
+
                     tabs.forEach(tab => {
                         const btn = tab as HTMLButtonElement
                         if (btn.dataset.scrollTo === entry.target.id) {
@@ -54,90 +58,25 @@ export default function VerticalsPage() {
                     })
                 }
             })
-        }, { threshold: 0.3 })
+        }, { threshold: 0.5 })
 
         sections.forEach(sec => sec && observer.observe(sec))
 
         // Parallax and Scrub Effects
-        const ctx = gsap.context(() => {
-
-            // Image Parallax
-            gsap.utils.toArray<HTMLImageElement>('.parallax-img').forEach((img, i) => {
-                gsap.to(img, {
-                    y: '-15%',
-                    ease: 'none',
-                    scrollTrigger: {
-                        trigger: img.parentElement,
-                        start: 'top 50%',
-                        end: 'bottom 50%',
-                        scrub: true,
-                        onEnter: () => setActiveSection(i),
-                        onEnterBack: () => setActiveSection(i)
-                    }
-                })
-            })
-
-            // Data Node Scrubbing (They appear and disappear as you scroll)
-            gsap.utils.toArray<HTMLElement>('.data-node').forEach((node) => {
-                gsap.fromTo(node,
-                    { opacity: 0, x: -50, scale: 0.9 },
-                    {
-                        opacity: 1, x: 0, scale: 1,
-                        ease: 'none',
-                        scrollTrigger: {
-                            trigger: node,
-                            start: 'top 85%',
-                            end: 'top 50%',
-                            scrub: 1
-                        }
-                    }
-                )
-                // Disappear as they scroll past
-                gsap.to(node, {
-                    opacity: 0, x: 50, scale: 0.9,
-                    ease: 'none',
-                    scrollTrigger: {
-                        trigger: node,
-                        start: 'top 15%',
-                        end: 'bottom top',
-                        scrub: 1
-                    }
-                })
-            })
-
-            // Header Masking Text Scrub
-            gsap.utils.toArray<HTMLElement>('.scrub-header').forEach((h1) => {
-                gsap.fromTo(h1,
-                    { opacity: 0, y: 100 },
-                    {
-                        opacity: 1, y: 0,
-                        ease: 'power3.out',
-                        scrollTrigger: {
-                            trigger: h1,
-                            start: 'top 80%',
-                            end: 'top 40%',
-                            scrub: 1
-                        }
-                    }
-                )
-            })
-
-        }, containerRef)
-
+        // Simplified for stability per request
         return () => {
             observer.disconnect()
-            ctx.revert()
         }
     }, [])
 
     const FeatureGrid = ({ items, alignRight = false }: { items: string[], alignRight?: boolean }) => (
         <div className="flex flex-col gap-6 w-full py-10">
             {items.map((f, i) => (
-                <div key={i} className={`data-node relative group flex items-center gap-6 w-full border border-[#1A2F42] bg-[#06101A]/50 backdrop-blur-md p-6 hover:border-accent hover:bg-accent/5 transition-all duration-500 overflow-hidden cursor-default ${alignRight ? 'flex-row-reverse text-right' : ''}`}>
+                <div key={i} className={`relative group flex items-center gap-6 w-full border border-[#1A2F42] bg-[#06101A]/50 backdrop-blur-md p-6 hover:border-accent hover:bg-accent/5 transition-all duration-500 overflow-hidden cursor-default ${alignRight ? 'flex-row-reverse text-right' : ''}`}>
                     {/* Hover internal glow */}
                     <div className="absolute inset-0 bg-gradient-to-r from-accent/0 via-accent/10 to-accent/0 -translate-x-full group-hover:translate-x-full transition-transform duration-1000 ease-in-out" />
 
-                    <div className="flex items-center justify-center w-12 h-12 border border-[#1A2F42] bg-background shrink-0 font-mono text-xs text-[#5A7A96] group-hover:text-accent group-hover:border-accent transition-colors">
+                    <div className="flex items-center justify-center w-12 h-12 border border-[#1A2F42] bg-background shrink-0 font-mono text-xs text-white group-hover:text-accent group-hover:border-accent transition-colors">
                         0{i + 1}
                     </div>
 
@@ -162,11 +101,12 @@ export default function VerticalsPage() {
             </div>
 
             {/* MASSIVE HEADER SECTION */}
-            <section className="h-[80vh] min-h-[600px] relative flex items-end pb-32">
+            <section className="h-[90vh] min-h-[700px] relative flex items-start pt-52">
+                <div className="absolute inset-0 bg-gradient-to-b from-[#06101A] via-transparent to-transparent opacity-80 pointer-events-none" />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#06101A] via-transparent to-[#06101A]/80 pointer-events-none" />
 
-                <div className="px-6 md:px-20 max-w-7xl mx-auto w-full z-10 relative">
-                    <div className="font-mono text-accent text-[10px] tracking-[0.2em] uppercase mb-8 flex items-center gap-3">
+                <div className="px-6 md:px-20 max-w-7xl mx-auto w-full z-10 relative text-left">
+                    <div className="font-mono text-accent text-[10px] tracking-[0.2em] uppercase mb-8 flex items-center justify-start gap-3">
                         <span className="w-6 h-[1px] bg-accent" /> CAPABILITIES MATRIX
                     </div>
                     <div className="mix-blend-screen relative">
@@ -175,7 +115,7 @@ export default function VerticalsPage() {
                             <span className="block text-transparent bg-clip-text bg-gradient-to-r from-[#5A7A96] to-accent">Solutions.</span>
                         </h1>
                     </div>
-                    <p className="font-body text-[#5A7A96] text-xl md:text-2xl mt-12 max-w-3xl font-light">
+                    <p className="font-body text-[#5A7A96] text-xl md:text-2xl mt-12 max-w-3xl font-light opacity-90">
                         Four specialized technical domains. One deeply integrated engineering unit. We deliver uncompromising industrial precision.
                     </p>
                 </div>
@@ -209,16 +149,16 @@ export default function VerticalsPage() {
                                     src="/assets/v-mechanical.jpg"
                                     alt="Mechanical Design"
                                     fill
-                                    className="object-cover parallax-img scale-110 opacity-70 mix-blend-luminosity hover:mix-blend-normal hover:opacity-100 transition-all duration-1000 grayscale hover:grayscale-0"
+                                    className="object-cover opacity-100 transition-all duration-1000 grayscale-0"
                                     sizes="(max-width: 1024px) 100vw, 50vw"
                                 />
                                 <div className="absolute inset-0 border-[10px] border-[#06101A]/20 pointer-events-none" />
                             </div>
                             <div>
                                 <div className="font-mono text-xs text-accent tracking-[0.3em] mb-8 font-bold">SEC_01</div>
-                                <h2 className="scrub-header font-heading font-bold uppercase text-5xl md:text-7xl leading-[0.9] tracking-tight mb-8">
+                                <h2 className="font-heading font-bold uppercase text-5xl md:text-7xl leading-[0.9] tracking-tight mb-8">
                                     <span className="block text-white">Solid Design.</span>
-                                    <span className="block text-[#5A7A96]">Zero Rework.</span>
+                                    <span className="block text-accent">Zero Rework.</span>
                                 </h2>
 
                                 <FeatureGrid items={['Parametric CAD/CAM', 'FEA Thermal Sim', 'Tolerance Analysis', 'DfM Validation', 'Technical Documentation']} />
@@ -240,9 +180,9 @@ export default function VerticalsPage() {
                         <div className="grid grid-cols-1 xl:grid-cols-2 gap-20 items-center">
                             <div className="order-2 xl:order-1">
                                 <div className="font-mono text-xs text-accent tracking-[0.3em] mb-8 font-bold flex justify-end xl:justify-start">SEC_02</div>
-                                <h2 className="scrub-header font-heading font-bold uppercase text-5xl md:text-7xl leading-[0.9] tracking-tight mb-8 text-right xl:text-left">
+                                <h2 className="font-heading font-bold uppercase text-5xl md:text-7xl leading-[0.9] tracking-tight mb-8 text-right xl:text-left">
                                     <span className="block text-white">Intelligent SPM.</span>
-                                    <span className="block text-[#5A7A96]">Precision Mfg.</span>
+                                    <span className="block text-accent">Precision Mfg.</span>
                                 </h2>
 
                                 <FeatureGrid items={['Custom Machinery', 'Component Batch Mfg', 'Cooling Sub-Systems', 'Rapid CNC Parts', 'Automated Test Rigs']} alignRight={false} />
@@ -252,7 +192,7 @@ export default function VerticalsPage() {
                                     src="/assets/v-spm.jpg"
                                     alt="SPM Manufacturing"
                                     fill
-                                    className="object-cover parallax-img scale-110 opacity-70 mix-blend-luminosity hover:mix-blend-normal hover:opacity-100 transition-all duration-1000 grayscale hover:grayscale-0 block"
+                                    className="object-cover opacity-100 transition-all duration-1000 grayscale-0 block"
                                     sizes="(max-width: 1024px) 100vw, 50vw"
                                 />
                                 <div className="absolute inset-0 border-[10px] border-[#06101A]/20 pointer-events-none" />
@@ -268,16 +208,16 @@ export default function VerticalsPage() {
                                     src="/assets/v-control.jpg"
                                     alt="Control Systems"
                                     fill
-                                    className="object-cover parallax-img scale-110 opacity-70 mix-blend-luminosity hover:mix-blend-normal hover:opacity-100 transition-all duration-1000 grayscale hover:grayscale-0"
+                                    className="object-cover opacity-100 transition-all duration-1000 grayscale-0"
                                     sizes="(max-width: 1024px) 100vw, 50vw"
                                 />
                                 <div className="absolute inset-0 border-[10px] border-[#06101A]/20 pointer-events-none" />
                             </div>
                             <div>
                                 <div className="font-mono text-xs text-accent tracking-[0.3em] mb-8 font-bold flex justify-end">SEC_03</div>
-                                <h2 className="scrub-header font-heading font-bold uppercase text-5xl md:text-7xl leading-[0.9] tracking-tight mb-8 text-right">
+                                <h2 className="font-heading font-bold uppercase text-5xl md:text-7xl leading-[0.9] tracking-tight mb-8 text-right">
                                     <span className="block text-white">Low Power.</span>
-                                    <span className="block text-[#5A7A96]">Heavy Logic.</span>
+                                    <span className="block text-accent">Heavy Logic.</span>
                                 </h2>
 
                                 <FeatureGrid items={['FPGA Architecture', 'MCU Edge Platforms', 'Computer Vision ML', 'Power Redundancy', 'PLC / SCADA Integration']} alignRight={true} />
@@ -299,9 +239,9 @@ export default function VerticalsPage() {
                         <div className="grid grid-cols-1 xl:grid-cols-2 gap-20 items-center">
                             <div className="order-2 xl:order-1">
                                 <div className="font-mono text-xs text-accent tracking-[0.3em] mb-8 font-bold">SEC_04</div>
-                                <h2 className="scrub-header font-heading font-bold uppercase text-5xl md:text-7xl leading-[0.9] tracking-tight mb-8">
+                                <h2 className="font-heading font-bold uppercase text-5xl md:text-7xl leading-[0.9] tracking-tight mb-8">
                                     <span className="block text-white">Connected.</span>
-                                    <span className="block text-[#5A7A96]">Autonomous.</span>
+                                    <span className="block text-accent">Autonomous.</span>
                                 </h2>
 
                                 <FeatureGrid items={['Mesh Sensor Networks', 'Industrial IoT Gateways', 'Edge Analytics', 'Predictive Dashboards', 'OEE Data Streams']} />
@@ -320,7 +260,7 @@ export default function VerticalsPage() {
                                     src="/assets/v-iot.jpg"
                                     alt="Ind 4.0 IoT"
                                     fill
-                                    className="object-cover parallax-img scale-110 opacity-70 mix-blend-luminosity hover:mix-blend-normal hover:opacity-100 transition-all duration-1000 grayscale hover:grayscale-0 break-words"
+                                    className="object-cover opacity-100 transition-all duration-1000 grayscale-0"
                                     sizes="(max-width: 1024px) 100vw, 50vw"
                                 />
                                 <div className="absolute inset-0 border-[10px] border-[#06101A]/20 pointer-events-none" />

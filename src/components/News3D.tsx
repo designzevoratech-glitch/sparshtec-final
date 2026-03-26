@@ -1,6 +1,6 @@
 'use client'
 
-import { useRef, useMemo } from 'react'
+import { useRef, useMemo, useState, useEffect } from 'react'
 import { Canvas, useFrame } from '@react-three/fiber'
 import { OrbitControls } from '@react-three/drei'
 import * as THREE from 'three'
@@ -46,12 +46,28 @@ function DataStream() {
 }
 
 export default function News3D() {
+    const [isInView, setIsInView] = useState(false)
+    const containerRef = useRef<HTMLDivElement>(null)
+
+    useEffect(() => {
+        const observer = new IntersectionObserver(
+            ([entry]) => setIsInView(entry.isIntersecting),
+            { threshold: 0.1 }
+        )
+        if (containerRef.current) observer.observe(containerRef.current)
+        return () => observer.disconnect()
+    }, [])
+
     return (
-        <div className="absolute inset-0 z-0 h-[100%] w-full">
-            <Canvas camera={{ position: [0, 0, 10], fov: 75 }} gl={{ alpha: true }}>
-                <DataStream />
-                <OrbitControls enableZoom={false} enablePan={false} autoRotate={true} autoRotateSpeed={0.2} />
-            </Canvas>
+        <div ref={containerRef} className="absolute inset-0 z-0 h-[100%] w-full">
+            {isInView ? (
+                <Canvas camera={{ position: [0, 0, 10], fov: 75 }} gl={{ alpha: true, powerPreference: 'low-power' }}>
+                    <DataStream />
+                    <OrbitControls enableZoom={false} enablePan={false} autoRotate={true} autoRotateSpeed={0.2} />
+                </Canvas>
+            ) : (
+                <div className="w-full h-full bg-[#06101A]/10" />
+            )}
         </div>
     )
 }

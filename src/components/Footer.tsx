@@ -9,31 +9,20 @@ export default function Footer() {
                     {/* BRAND COLUMN */}
                     <div className="md:col-span-5">
                         <Link href="/" className="inline-flex items-center gap-4 group mb-10">
-                            <div className="w-8 h-8 flex items-center justify-center border border-[#C75B1A] group-hover:bg-[#C75B1A] transition-colors">
-                                <div className="w-2 h-2 bg-[#C75B1A] group-hover:bg-[#06101A] transition-colors" />
-                            </div>
-                            <div className="flex flex-col">
-                                <span className="font-heading font-extrabold text-2xl text-white tracking-widest uppercase leading-none">
-                                    SPARSHTec
-                                </span>
-                                <span className="font-mono text-[9px] text-[#5A7A96] tracking-[0.3em] uppercase mt-1">
-                                    Automation
-                                </span>
-                            </div>
+                            {/* Significantly increased logo size for maximum visual clarity as requested */}
+                            <img src="/assets/newlogo.png" alt="Sparshtec Logo" className="h-32 md:h-48 w-auto object-contain drop-shadow-2xl" />
                         </Link>
-                        <p className="font-body text-[#5A7A96] text-lg font-light leading-relaxed max-w-sm mb-8">
-                            Based in Bengaluru, building robust automation and control systems for global aerospace and manufacturing clients.
-                        </p>
-                        <div className="font-mono text-[10px] uppercase tracking-widest text-[#5A7A96] flex flex-col gap-3 mt-8">
-                            <span className="text-white flex items-center gap-2">
-                                <span className="w-1.5 h-1.5 rounded-full bg-accent" />
-                                India Headquarters
+                        
+                        <div className="font-mono text-[10px] uppercase tracking-widest text-[#5A7A96] flex flex-col gap-4 mt-8">
+                            <span className="text-white flex items-center gap-2 font-bold mb-2">
+                                <span className="w-1.5 h-1.5 rounded-full bg-accent animate-pulse" />
+                                INDIA HEADQUARTERS
                             </span>
-                            <span className="leading-relaxed">
-                                #41-1, 3rd floor, Bull Temple Rd, <br />
-                                Sunkenahalli, Gandhi Bazaar, <br />
-                                Basavanagudi, Bengaluru, <br />
-                                Karnataka 560004
+                            <span className="leading-relaxed text-sm font-light">
+                                #41-1, 3RD FLOOR, BULL TEMPLE RD, <br />
+                                SUNKENAHALLI, GANDHI BAZAAR, <br />
+                                BASAVANAGUDI, BENGALURU, <br />
+                                KARNATAKA 560004
                             </span>
                         </div>
                     </div>

@@ -193,21 +193,21 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 3. SEC: HORIZONTAL SCROLL DOMAINS (PINNED) */}
-      <section className="domains-container h-screen bg-[#0B1C2C] flex items-center overflow-hidden border-y border-[#1A2F42] relative z-20">
-        <div className="absolute top-20 left-6 md:left-20">
+      {/* 3. SEC: HORIZONTAL SCROLL DOMAINS (PINNED on Desktop, Vertical on Mobile) */}
+      <section className="domains-container min-h-screen lg:h-screen bg-[#0B1C2C] flex items-center overflow-hidden border-y border-[#1A2F42] relative z-20">
+        <div className="absolute top-10 lg:top-20 left-6 md:left-20">
           <div className="font-mono text-accent text-[10px] tracking-[0.2em] uppercase flex items-center gap-3">
             <span className="w-6 h-[1px] bg-accent" /> OUR DOMAINS
           </div>
         </div>
 
-        <div className="domains-wrapper flex gap-10 px-6 md:px-20 pt-20 w-max h-[70vh] items-center">
+        <div className="domains-wrapper flex flex-col lg:flex-row gap-10 px-6 md:px-20 py-20 lg:pt-20 w-full lg:w-max lg:h-[70vh] items-start lg:items-center">
 
-          <div className="w-[80vw] md:w-[60vw] lg:w-[40vw] shrink-0 h-full flex flex-col justify-center pr-20">
-            <h2 className="font-heading font-extrabold text-6xl md:text-8xl text-white uppercase tracking-tight leading-[0.9]">
+          <div className="w-full lg:w-[40vw] shrink-0 lg:h-full flex flex-col justify-center lg:pr-20 mb-10 lg:mb-0">
+            <h2 className="font-heading font-extrabold text-5xl md:text-8xl text-white uppercase tracking-tight leading-[0.9]">
               Complex<br /><span className="text-[#5A7A96]">Problems.</span>
             </h2>
-            <p className="font-body text-xl text-[#5A7A96] mt-8 font-light">Scroll horizontally to explore our four specialized automation domains.</p>
+            <p className="font-body text-xl text-[#5A7A96] mt-8 font-light">Explore our four specialized automation domains engineered for uncompromising industrial precision.</p>
           </div>
 
           {[
@@ -216,7 +216,7 @@ export default function Home() {
             { title: "Control / FPGA", tag: "Intelligence", img: "/assets/v-control.jpg", count: "03" },
             { title: "Ind 4.0 / IoT", tag: "Connectivity", img: "/assets/v-iot.jpg", count: "04" },
           ].map((v, i) => (
-            <Link href="/verticals" key={i} className="group relative w-[80vw] md:w-[50vw] lg:w-[450px] h-[80%] shrink-0 flex items-center justify-center">
+            <Link href="/verticals" key={i} className="group relative w-full lg:w-[450px] h-[400px] lg:h-[80%] shrink-0 flex items-center justify-center">
               <div className="absolute inset-0 border border-[#1A2F42] group-hover:border-accent/50 transition-colors duration-500 rounded-sm overflow-hidden bg-[#06101A]" />
               <div className="absolute inset-[10px] overflow-hidden rounded-sm bg-black">
                 <Image
@@ -226,13 +226,12 @@ export default function Home() {
                   className="object-cover opacity-50 mix-blend-luminosity grayscale group-hover:grayscale-0 group-hover:mix-blend-normal group-hover:opacity-80 transition-all duration-700 group-hover:scale-110"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#06101A] via-[#06101A]/20 to-transparent" />
-                <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCI+PGRlZnM+PHBhdHRlcm4gaWQ9ImdyaWQiIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCIgcGF0dGVyblVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+PHBhdGggZD0iTSA0MCAwIEwgMCAwIDAgNDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0icmdiYSgxNCwgMTA3LCAxNDAsIDAuMSkiIHN0cm9rZS13aWR0aD0iMSIvPjwvcGF0dGVybj48L2RlZnM+PHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsbD0idXJsKCNncmlkKSIvPjwvc3ZnPg==')] opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none" />
               </div>
               <div className="absolute top-8 left-8 flex items-center gap-3">
                 <div className="w-2 h-2 rounded-full bg-accent group-hover:animate-ping" />
                 <span className="font-mono text-xs text-white tracking-[0.2em] font-bold">SEC_{v.count}</span>
               </div>
-              <div className="absolute -bottom-6 w-[90%] left-1/2 -translate-x-1/2 bg-[#06101A]/80 backdrop-blur-xl border border-[#1A2F42] p-6 group-hover:-translate-y-4 group-hover:border-accent/40 transition-all duration-500 shadow-2xl">
+              <div className="absolute -bottom-4 w-[90%] left-1/2 -translate-x-1/2 bg-[#06101A]/80 backdrop-blur-xl border border-[#1A2F42] p-6 group-hover:-translate-y-4 group-hover:border-accent/40 transition-all duration-500 shadow-2xl">
                 <div className="font-mono text-[9px] text-[#5A7A96] uppercase tracking-widest mb-2 flex justify-between items-center">
                   <span>{v.tag}</span>
                   <span className="text-accent">— Explore</span>
@@ -243,7 +242,7 @@ export default function Home() {
               </div>
             </Link>
           ))}
-          <div className="w-[40vw] md:w-[20vw] shrink-0 h-full flex items-center justify-center">
+          <div className="w-full lg:w-[20vw] shrink-0 h-full flex items-center justify-start lg:justify-center py-10">
             <Link href="/verticals" className="text-sm font-mono text-accent uppercase tracking-widest hover:text-white transition-colors flex items-center gap-4">
               View all capabilities <span className="text-3xl">→</span>
             </Link>
@@ -251,13 +250,13 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 4. SEC: LOGOS AREA */}
+      {/* 4. SEC: LOGOS AREA (Hardware Accelerated Marquee) */}
       <section className="py-32 bg-background relative z-20 overflow-hidden border-t border-[#1A2F42]">
         <div className="max-w-7xl mx-auto px-6 md:px-20 text-center mb-16">
           <p className="font-mono text-[10px] text-accent uppercase tracking-[0.3em]">Trusted Partners in Precision</p>
         </div>
 
-        <div className="flex w-max animate-marquee gap-24 whitespace-nowrap opacity-40 hover:opacity-100 transition-opacity duration-700 items-center">
+        <div className="flex w-max animate-marquee gap-24 whitespace-nowrap opacity-40 hover:opacity-100 transition-opacity duration-700 items-center will-change-transform" style={{ transform: 'translate3d(0,0,0)' }}>
           {[...Array(5)].map((_, i) => (
             <div key={i} className="flex items-center gap-24 font-heading font-extrabold text-white uppercase tracking-tighter">
               <Link href="https://www.kennametal.com" target="_blank" className="group/logo relative block">

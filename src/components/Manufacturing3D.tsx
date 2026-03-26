@@ -1,6 +1,6 @@
 'use client'
 
-import { useRef } from 'react'
+import { useRef, useState, useEffect } from 'react'
 import { Canvas, useFrame } from '@react-three/fiber'
 import { OrbitControls, Environment, Grid } from '@react-three/drei'
 import * as THREE from 'three'
@@ -36,15 +36,31 @@ function MfgGeometry() {
 }
 
 export default function Manufacturing3D() {
+    const [isInView, setIsInView] = useState(false)
+    const containerRef = useRef<HTMLDivElement>(null)
+
+    useEffect(() => {
+        const observer = new IntersectionObserver(
+            ([entry]) => setIsInView(entry.isIntersecting),
+            { threshold: 0.1 }
+        )
+        if (containerRef.current) observer.observe(containerRef.current)
+        return () => observer.disconnect()
+    }, [])
+
     return (
-        <div className="absolute inset-0 z-0 h-[100%] w-full">
-            <Canvas camera={{ position: [5, 5, 5], fov: 45 }} gl={{ alpha: true }}>
-                <ambientLight intensity={0.5} />
-                <directionalLight position={[10, 10, 5]} intensity={1.5} color="#EDF2F8" />
-                <MfgGeometry />
-                <OrbitControls enableZoom={false} enablePan={false} autoRotate={true} autoRotateSpeed={0.5} />
-                <Environment preset="city" />
-            </Canvas>
+        <div ref={containerRef} className="absolute inset-0 z-0 h-[100%] w-full">
+            {isInView ? (
+                <Canvas camera={{ position: [5, 5, 5], fov: 45 }} gl={{ alpha: true, powerPreference: 'low-power' }}>
+                    <ambientLight intensity={0.5} />
+                    <directionalLight position={[10, 10, 5]} intensity={1.5} color="#EDF2F8" />
+                    <MfgGeometry />
+                    <OrbitControls enableZoom={false} enablePan={false} autoRotate={true} autoRotateSpeed={0.5} />
+                    <Environment preset="city" />
+                </Canvas>
+            ) : (
+                <div className="w-full h-full bg-[#06101A]/10" />
+            )}
         </div>
     )
 }

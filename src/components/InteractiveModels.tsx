@@ -1,8 +1,8 @@
 'use client'
 
-import { useRef, useMemo, useState } from 'react'
+import { useRef, useMemo, useState, useEffect, Suspense } from 'react'
 import { Canvas, useFrame } from '@react-three/fiber'
-import { OrbitControls, Environment, Float, ContactShadows, Html, useGLTF, Center, Sparkles } from '@react-three/drei'
+import { OrbitControls, Environment, Float, ContactShadows, Html, useGLTF, Center, Sparkles, BakeShadows } from '@react-three/drei'
 import * as THREE from 'three'
 
 // --- MATERIALS [SENIOR DESIGNER] --- //
@@ -83,10 +83,10 @@ function RealJetEngine({ activeSection, flashValue }: { activeSection: number, f
         }
         const sectionTime = state.clock.elapsedTime - sectionStartTime.current
 
-        // Scale Calibration
+        // Scale Calibration - Precision Zoom
         let targetScale = 0.0065
-        if (activeSection === 1) targetScale = 0.0085
-        if (activeSection === 4) targetScale = 0.0055
+        if (activeSection === 1) targetScale = 0.009 // Centered Structural
+        if (activeSection === 4) targetScale = 0.007 // Lifecycle Zoom
 
         groupRef.current.scale.setScalar(targetScale)
         groupRef.current.rotation.y += delta * 0.2
@@ -144,12 +144,14 @@ function CameraRig({ activeSection, isInteracting }: { activeSection: number, is
         let targetPos = new THREE.Vector3(0, 0, 12)
         let targetLookAt = new THREE.Vector3(0, 0, 0)
         if (activeSection === 0) targetPos.set(0, 0, 10)
-        if (activeSection === 1) { targetPos.set(4, 2, 8); targetLookAt.set(-1, -0.5, 0) }
-        if (activeSection === 2) { targetPos.set(0, 0, 12); targetLookAt.set(0, 0, 0) }
-        if (activeSection === 3) { targetPos.set(10, 2, 10); targetLookAt.set(0, 0, 0) }
-        
-        // PLM - CENTERED MODEL PER REQUEST
-        if (activeSection === 4) { targetPos.set(0, 2, 11); targetLookAt.set(0, 0, 0) }
+        // STRUCTURAL ANALYSIS - CENTERED PER REQUEST
+        if (activeSection === 1) { targetPos.set(0, 0, 10); targetLookAt.set(0, 0, 0) }
+        // COMPOSITE DEVELOPMENT - ZOOMED IN PER REQUEST
+        if (activeSection === 2) { targetPos.set(0, 0, 9); targetLookAt.set(0, 0, 0) }
+        // DFA & ASSEMBLY - ZOOMED IN PER REQUEST
+        if (activeSection === 3) { targetPos.set(5, 1, 8); targetLookAt.set(0, 0, 0) }
+        // PLM - ZOOMED IN & CENTERED PER REQUEST
+        if (activeSection === 4) { targetPos.set(0, 1, 8); targetLookAt.set(0, 0, 0) }
         
         if (activeSection === 5) { targetPos.set(2, -4, 13); targetLookAt.set(0, 0, 0) }
         state.camera.position.lerp(targetPos, 0.04)
@@ -217,37 +219,63 @@ function DefenseDrone() {
 }
 
 export default function InteractiveModels({ activeSection }: { activeSection: number }) {
+    const [isInView, setIsInView] = useState(false)
+    const containerRef = useRef<HTMLDivElement>(null)
+
+    useEffect(() => {
+        const observer = new IntersectionObserver(([e]) => setIsInView(e.isIntersecting), { threshold: 0.1 })
+        if (containerRef.current) observer.observe(containerRef.current)
+        return () => observer.disconnect()
+    }, [])
+
     const [isInteracting, setIsInteracting] = useState(false)
     const interactionTimeout = useRef<NodeJS.Timeout | null>(null)
     const handleInteractionStart = () => { setIsInteracting(true); if (interactionTimeout.current) clearTimeout(interactionTimeout.current) }
     const handleInteractionEnd = () => { interactionTimeout.current = setTimeout(() => setIsInteracting(false), 2000) }
+
     return (
-        <div className="absolute inset-0 z-0 h-[100%] w-full bg-[#000000]">
-            <Canvas camera={{ position: [0, 0, 12], fov: 45 }} gl={{ alpha: true, antialias: true }}>
-                <Environment preset="studio" />
-                <ambientLight intensity={0.5} />
-                <directionalLight position={[5, 10, 5]} intensity={1} color="#FFF5E0" />
-                <spotLight position={[0, 15, 0]} angle={0.25} penumbra={1} intensity={1500} color="#FFE5B4" castShadow />
-                <CameraRig activeSection={activeSection} isInteracting={isInteracting} />
-                <OrbitControls enableZoom={true} enablePan={true} makeDefault dampingFactor={0.05} onStart={handleInteractionStart} onEnd={handleInteractionEnd} />
-                
-                <Float speed={2} rotationIntensity={0.1} floatIntensity={0.1}>
-                    <group>
-                        {(activeSection === 0 || activeSection === 1 || activeSection === 3 || activeSection === 4) && <RealJetEngine activeSection={activeSection} />}
-                        {activeSection === 2 && <CompositeEngine activeSection={activeSection} />}
-                        {activeSection === 5 && <DefenseDrone />}
-                    </group>
-                </Float>
+        <div ref={containerRef} className="absolute inset-0 z-0 h-[100%] w-full bg-[#000000]">
+            {isInView ? (
+                <Canvas 
+                    camera={{ position: [0, 0, 12], fov: 45 }} 
+                    gl={{ 
+                        alpha: true, 
+                        antialias: false, // Disabled for performance on complex models
+                        powerPreference: 'low-power', // Priority on stability
+                        stencil: false,
+                        depth: true,
+                    }}
+                    dpr={[1, 1.5]} // Capped for performance
+                >
+                    <Environment preset="studio" />
+                    <ambientLight intensity={0.5} />
+                    <directionalLight position={[5, 10, 5]} intensity={1} color="#FFF5E0" />
+                    <spotLight position={[0, 15, 0]} angle={0.25} penumbra={1} intensity={1500} color="#FFE5B4" castShadow />
+                    <CameraRig activeSection={activeSection} isInteracting={isInteracting} />
+                    <OrbitControls enableZoom={true} enablePan={true} makeDefault dampingFactor={0.05} onStart={handleInteractionStart} onEnd={handleInteractionEnd} />
+                    
+                    <Suspense fallback={<Html center><div className="text-accent font-mono text-[8px] animate-pulse">OPTIMIZING_GEOMETRY...</div></Html>}>
+                        <Float speed={2} rotationIntensity={0.1} floatIntensity={0.1}>
+                            <group>
+                                {(activeSection === 0 || activeSection === 1 || activeSection === 3 || activeSection === 4) && <RealJetEngine activeSection={activeSection} />}
+                                {activeSection === 2 && <CompositeEngine activeSection={activeSection} />}
+                                {activeSection === 5 && <DefenseDrone />}
+                            </group>
+                        </Float>
 
-                {/* PLM HUD CHART OVERLAY - CENTERED MODEL + TOP-RIGHT CHART */}
-                {activeSection === 4 && (
-                    <Html fullscreen transform={false}>
-                         <LifecycleChart />
-                    </Html>
-                )}
+                        {activeSection === 4 && (
+                            <Html fullscreen transform={false}>
+                                <LifecycleChart />
+                            </Html>
+                        )}
+                        <BakeShadows />
+                    </Suspense>
 
-                <ContactShadows position={[0, -4, 0]} opacity={0.6} scale={20} blur={2} far={10} color="#000000" />
-            </Canvas>
+                    <ContactShadows position={[0, -4, 0]} opacity={0.6} scale={20} blur={2} far={10} color="#000000" />
+                </Canvas>
+            ) : (
+                <div className="w-full h-full bg-black/40" />
+            )}
         </div>
     )
 }

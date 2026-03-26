@@ -61,14 +61,16 @@ export default function ManufacturingPage() {
     return (
         <div ref={containerRef}>
             {/* 1. HERO WITH WEBGL */}
-            <section className="h-[80vh] min-h-[600px] relative flex items-end pb-32 overflow-hidden bg-background">
+            <section className="h-[90vh] min-h-[700px] relative flex items-start pt-52 overflow-hidden bg-background">
                 <div className="absolute inset-0 z-0 overflow-hidden">
                     <Manufacturing3D />
+                    {/* Contrast Gradients */}
+                    <div className="absolute inset-0 bg-gradient-to-b from-[#06101A] via-transparent to-transparent opacity-80 pointer-events-none" />
                     <div className="absolute inset-0 bg-gradient-to-t from-[#06101A] via-transparent to-[#06101A]/80 pointer-events-none" />
                 </div>
 
-                <div className="px-6 md:px-20 max-w-7xl mx-auto w-full relative z-10 pointer-events-none">
-                    <div className="font-mono text-accent text-[10px] tracking-[0.2em] uppercase mb-8 flex items-center gap-3">
+                <div className="px-6 md:px-20 max-w-7xl mx-auto w-full relative z-10 pointer-events-none text-left">
+                    <div className="font-mono text-accent text-[10px] tracking-[0.2em] uppercase mb-8 flex items-center justify-start gap-3">
                         <span className="w-6 h-[1px] bg-accent" /> MANUFACTURING EXPERTISE
                     </div>
                     <div className="mix-blend-screen relative">
@@ -77,7 +79,7 @@ export default function ManufacturingPage() {
                             <span className="block text-transparent bg-clip-text bg-gradient-to-r from-[#5A7A96] to-[#EDF2F8]">Zero Compromise.</span>
                         </h1>
                     </div>
-                    <p className="font-body font-light text-xl md:text-2xl text-[#5A7A96] mt-10 max-w-3xl">
+                    <p className="font-body font-light text-xl md:text-2xl text-[#5A7A96] mt-10 max-w-3xl opacity-90">
                         ±0.002mm accuracy powered by SPARSHTec's extreme 14+ precision machine tool rooms.
                     </p>
                 </div>
@@ -87,8 +89,8 @@ export default function ManufacturingPage() {
             <section className="bg-background relative border-t border-[#1A2F42]">
                 <div className="max-w-[1600px] mx-auto flex flex-col lg:flex-row items-start px-6 lg:px-20 py-32 gap-20">
 
-                    {/* LEFT: Pinned Visual Anchor (HUD) */}
-                    <div className="w-full lg:w-1/2 sticky top-40 h-[70vh] min-h-[500px] bg-black border border-[#1A2F42] overflow-hidden rounded-sm order-2 lg:order-1 relative group shadow-2xl">
+                    {/* LEFT: Pinned Visual Anchor (HUD) - Responsive Height */}
+                    <div className="w-full lg:w-1/2 lg:sticky lg:top-40 h-[400px] lg:h-[70vh] min-h-[400px] bg-black border border-[#1A2F42] overflow-hidden rounded-sm order-2 lg:order-1 relative group shadow-2xl will-change-transform">
 
                         <InteractiveManufacturing activeSection={activeSection} />
 
@@ -97,10 +99,10 @@ export default function ManufacturingPage() {
 
                         {/* HUD Interactive Overlay */}
                         <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-                            <div className="hud-reticle w-[340px] h-[340px] border border-[#5A7A96]/30 rounded-full border-solid" />
-                            <div className="hud-reticle w-[320px] h-[320px] border border-accent/40 rounded-full border-dashed absolute" />
-                            <div className="w-2 h-2 bg-accent rounded-full absolute top-10 right-10 animate-ping" />
-                            <div className="absolute top-10 left-10 font-mono text-[9px] text-[#5A7A96] tracking-[0.3em]">
+                            <div className="hud-reticle w-[240px] h-[240px] md:w-[340px] md:h-[340px] border border-[#5A7A96]/30 rounded-full border-solid opacity-50 md:opacity-100" />
+                            <div className="hud-reticle w-[220px] h-[220px] md:w-[320px] md:h-[320px] border border-accent/40 rounded-full border-dashed absolute opacity-50 md:opacity-100" />
+                            <div className="w-2 h-2 bg-accent rounded-full absolute top-6 right-6 md:top-10 md:right-10 animate-ping" />
+                            <div className="absolute top-6 left-6 md:top-10 md:left-10 font-mono text-[8px] md:text-[9px] text-[#5A7A96] tracking-[0.3em]">
                                 SYSTEM_CORE_ONLINE <br /> <span className="text-white">FEED_RATE_OPTIMIZED</span>
                             </div>
                         </div>
@@ -110,7 +112,7 @@ export default function ManufacturingPage() {
                     <div className="w-full lg:w-1/2 pt-10 lg:pt-40 lg:pb-80 flex flex-col gap-40 order-1 lg:order-2">
 
                         {/* Node 1: Components and SPM */}
-                        <div className="scrub-panel opacity-20 scale-95 transform-origin-left relative pl-10">
+                        <div className="scrub-panel opacity-20 scale-95 transform-origin-left relative pl-10 will-change-opacity">
                             <div className="absolute left-0 top-0 w-[1px] h-full bg-[#1A2F42]" />
                             <div className="absolute left-[-4px] top-4 w-2 h-2 bg-accent" />
                             <div className="font-mono text-xs text-accent tracking-[0.3em] font-bold mb-6 block">SEC_01</div>
@@ -126,7 +128,7 @@ export default function ManufacturingPage() {
                         </div>
 
                         {/* Node 2: Infrastructure / Multi-Axis */}
-                        <div className="scrub-panel opacity-20 scale-95 transform-origin-left relative pl-10">
+                        <div className="scrub-panel opacity-20 scale-95 transform-origin-left relative pl-10 will-change-opacity">
                             <div className="absolute left-0 top-0 w-[1px] h-full bg-[#1A2F42]" />
                             <div className="absolute left-[-4px] top-4 w-2 h-2 bg-[#0E6B8C]" />
                             <div className="font-mono text-xs text-[#0E6B8C] tracking-[0.3em] font-bold mb-6 block">SEC_02</div>
@@ -142,7 +144,7 @@ export default function ManufacturingPage() {
                         </div>
 
                         {/* Node 3: Metrology & Inspection */}
-                        <div className="scrub-panel opacity-20 scale-95 transform-origin-left relative pl-10">
+                        <div className="scrub-panel opacity-20 scale-95 transform-origin-left relative pl-10 will-change-opacity">
                             <div className="absolute left-0 top-0 w-[1px] h-full bg-[#1A2F42]" />
                             <div className="absolute left-[-4px] top-4 w-2 h-2 bg-accent" />
                             <div className="font-mono text-xs text-accent tracking-[0.3em] font-bold mb-6 block">SEC_03</div>

@@ -34,7 +34,7 @@ export default function ContactPage() {
     ]
 
     return (
-        <div className="min-h-screen bg-background pt-32 pb-48 px-6 md:px-20 grid grid-cols-1 lg:grid-cols-2 gap-20">
+        <div className="min-h-screen bg-background pt-52 pb-48 px-6 md:px-20 grid grid-cols-1 lg:grid-cols-2 gap-20">
 
             <div className="flex flex-col justify-center">
                 <div className="font-mono text-accent text-[10px] tracking-[0.2em] uppercase mb-8 flex items-center gap-3">

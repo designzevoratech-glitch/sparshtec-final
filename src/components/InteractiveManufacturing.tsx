@@ -1,8 +1,8 @@
 'use client'
 
-import { useRef, useMemo, useState } from 'react'
+import { useRef, useMemo, useState, useEffect, Suspense } from 'react'
 import { Canvas, useFrame } from '@react-three/fiber'
-import { OrbitControls, Environment, Float, ContactShadows, Html, Trail, Sparkles } from '@react-three/drei'
+import { OrbitControls, Environment, Float, ContactShadows, Html, Trail, Sparkles, BakeShadows } from '@react-three/drei'
 import * as THREE from 'three'
 
 function SpindleMill({ active, opacity }: { active: boolean, opacity: number }) {
@@ -235,21 +235,47 @@ function ManufacturingScene({ activeSection }: { activeSection: number }) {
 }
 
 export default function InteractiveManufacturing({ activeSection }: { activeSection: number }) {
+    const [isInView, setIsInView] = useState(false)
+    const containerRef = useRef<HTMLDivElement>(null)
+
+    useEffect(() => {
+        const observer = new IntersectionObserver(([e]) => setIsInView(e.isIntersecting), { threshold: 0.1 })
+        if (containerRef.current) observer.observe(containerRef.current)
+        return () => observer.disconnect()
+    }, [])
+
     return (
-        <div className="absolute inset-0 z-0 h-[100%] w-full bg-[#06101A]">
-            <Canvas camera={{ position: [2, 1, 5], fov: 45 }} gl={{ alpha: true, antialias: true }}>
-                <ambientLight intensity={0.5} />
-                <directionalLight position={[10, 10, 5]} intensity={3} color="#EDF2F8" />
-                
-                <CameraRig activeSection={activeSection} />
+        <div ref={containerRef} className="absolute inset-0 z-0 h-[100%] w-full bg-[#06101A]">
+            {isInView ? (
+                <Canvas 
+                    camera={{ position: [2, 1, 5], fov: 45 }} 
+                    gl={{ 
+                        alpha: true, 
+                        antialias: false, 
+                        powerPreference: 'low-power',
+                        stencil: false,
+                        depth: true
+                    }}
+                    dpr={[1, 1.5]}
+                >
+                    <ambientLight intensity={0.5} />
+                    <directionalLight position={[10, 10, 5]} intensity={3} color="#EDF2F8" />
+                    
+                    <CameraRig activeSection={activeSection} />
 
-                <Float speed={1.5} rotationIntensity={0.1} floatIntensity={0.1}>
-                    <ManufacturingScene activeSection={activeSection} />
-                </Float>
+                    <Suspense fallback={<Html center><div className="text-[#C75B1A] font-mono text-[8px] animate-pulse">OPTIMIZING_MACHINING_FLOW...</div></Html>}>
+                        <Float speed={1.5} rotationIntensity={0.1} floatIntensity={0.1}>
+                            <ManufacturingScene activeSection={activeSection} />
+                        </Float>
+                        <BakeShadows />
+                    </Suspense>
 
-                <ContactShadows position={[0, -2.5, 0]} opacity={0.6} scale={10} blur={2.5} far={4} color="#000000" />
-                <Environment preset="studio" />
-            </Canvas>
+                    <ContactShadows position={[0, -2.5, 0]} opacity={0.6} scale={10} blur={2.5} far={4} color="#000000" />
+                    <Environment preset="studio" />
+                </Canvas>
+            ) : (
+                <div className="w-full h-full bg-[#06101A]/50" />
+            )}
         </div>
     )
 }

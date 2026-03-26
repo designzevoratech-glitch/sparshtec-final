@@ -23,29 +23,44 @@ export default function Navbar() {
     return (
         <>
             <nav
-                className={`fixed top-0 w-full z-50 transition-all duration-500 border-b ${scrolled
-                    ? 'bg-[#06101A]/90 backdrop-blur-md border-[#1A2F42]/80 py-3'
-                    : 'bg-transparent border-transparent py-5'
+                className={`fixed top-0 w-full z-50 transition-all duration-500 border-b h-[70px] md:h-[80px] flex items-center ${scrolled
+                    ? 'bg-[#06101A]/95 backdrop-blur-xl border-white/5'
+                    : 'bg-transparent border-transparent'
                     }`}
             >
-                <div className="max-w-[1600px] mx-auto px-6 md:px-12 flex justify-between items-center">
+                <div className="max-w-[1600px] mx-auto px-6 md:px-12 w-full flex justify-between items-center relative">
 
-                    <Link href="/" className="flex items-center group origin-left hover:scale-105 transition-transform duration-500">
-                        {/* Pointing to the new transparent background logo */}
-                        <img src="/assets/newlogo.png" alt="Sparshtec Logo" className="h-auto w-[200px] md:w-[320px] max-h-[70px] md:max-h-[100px] object-contain drop-shadow-lg" />
+                    <Link href="/" className="flex items-center group origin-left hover:scale-105 transition-transform duration-500 relative h-full">
+                        {/* High-impact logo: Scaled to 110px and vertically balanced with the menu text line */}
+                        <div className="absolute top-1/2 -translate-y-[45%] left-0 transition-all duration-500">
+                            <img src="/assets/newlogo.png" alt="Sparshtec Logo" className="h-[75px] md:h-[110px] w-auto object-contain drop-shadow-2xl" />
+                        </div>
+                        {/* Perfect spacer for horizontal balance */}
+                        <div className="h-[75px] md:h-[110px] w-[200px] md:w-[300px]" />
                     </Link>
 
                     {/* Desktop Nav - Scaled Up for Balance */}
                     <div className="hidden lg:flex items-center gap-14 font-mono text-[13px] uppercase tracking-widest text-[#5A7A96]">
-                        <Link href="/verticals" className="hover:text-white transition-colors">Verticals</Link>
-                        <Link href="/aerospace" className="hover:text-white transition-colors">Aerospace</Link>
-                        <Link href="/manufacturing" className="hover:text-white transition-colors">Manufacturing</Link>
-                        <Link href="/team" className="hover:text-white transition-colors">Team</Link>
-                        <Link href="/news" className="hover:text-white transition-colors">News</Link>
+                        {[
+                            { name: 'Verticals', path: '/verticals' },
+                            { name: 'Aerospace', path: '/aerospace' },
+                            { name: 'Manufacturing', path: '/manufacturing' },
+                            { name: 'Products', path: '/products' },
+                            { name: 'Team', path: '/team' },
+                            { name: 'News', path: '/news' }
+                        ].map((link) => (
+                            <Link 
+                                key={link.path} 
+                                href={link.path} 
+                                className={`transition-all duration-300 hover:text-white ${pathname === link.path ? 'text-accent font-bold scale-110' : 'text-[#5A7A96]'}`}
+                            >
+                                {link.name}
+                            </Link>
+                        ))}
                     </div>
 
-                    <div className="hidden lg:block">
-                        <Link href="/contact" className="bg-[#C75B1A] hover:bg-white hover:text-black text-white px-10 py-5 font-mono text-[12px] uppercase tracking-[0.2em] transition-colors duration-300">
+                    <div className="hidden lg:flex items-center">
+                        <Link href="/contact" className="bg-[#C75B1A] hover:bg-white hover:text-black text-white px-8 py-4 font-mono text-[11px] font-bold uppercase tracking-[0.2em] transition-colors duration-300">
                             Get in touch
                         </Link>
                     </div>
@@ -65,11 +80,22 @@ export default function Navbar() {
             {/* Mobile Menu */}
             <div className={`fixed inset-0 z-40 bg-[#06101A] transition-transform duration-500 lg:hidden ${mobileMenuOpen ? 'translate-y-0' : '-translate-y-full'}`}>
                 <div className="flex flex-col items-center justify-center h-full gap-8 font-heading font-bold text-3xl uppercase tracking-widest text-white">
-                    <Link href="/verticals" className="hover:text-[#C75B1A] transition-colors">Verticals</Link>
-                    <Link href="/aerospace" className="hover:text-[#C75B1A] transition-colors">Aerospace</Link>
-                    <Link href="/manufacturing" className="hover:text-[#C75B1A] transition-colors">Maufacturing</Link>
-                    <Link href="/team" className="hover:text-[#C75B1A] transition-colors">Team</Link>
-                    <Link href="/news" className="hover:text-[#C75B1A] transition-colors">News</Link>
+                    {[
+                        { name: 'Verticals', path: '/verticals' },
+                        { name: 'Aerospace', path: '/aerospace' },
+                        { name: 'Manufacturing', path: '/manufacturing' },
+                        { name: 'Products', path: '/products' },
+                        { name: 'Team', path: '/team' },
+                        { name: 'News', path: '/news' }
+                    ].map((link) => (
+                        <Link 
+                            key={link.path} 
+                            href={link.path} 
+                            className={`transition-all duration-300 ${pathname === link.path ? 'text-accent' : 'text-white'}`}
+                        >
+                            {link.name}
+                        </Link>
+                    ))}
                     <Link href="/contact" className="text-[#C75B1A] mt-8 text-xl border-b border-[#C75B1A] pb-2">Start a Project</Link>
                 </div>
             </div>

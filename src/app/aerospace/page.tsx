@@ -76,32 +76,27 @@ export default function AerospacePage() {
     return (
         <div ref={containerRef}>
             {/* 1. HERO WITH WEBGL - REFINED ALIGNMENT */}
-            <section className="h-screen min-h-[700px] relative flex items-center justify-center pt-20 overflow-hidden">
+            <section className="h-[90vh] min-h-[700px] relative flex items-start overflow-hidden">
                 <div className="absolute inset-0 z-0 overflow-hidden">
                     <Aerospace3D />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#06101A] via-[#06101A]/30 to-[#06101A]/60 pointer-events-none" />
+                    {/* Top gradient for navbar contrast */}
+                    <div className="absolute inset-0 bg-gradient-to-b from-[#06101A] via-transparent to-transparent opacity-80 pointer-events-none" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#06101A] via-[#06101A]/30 to-transparent pointer-events-none" />
                 </div>
 
-                <div className="px-6 md:px-20 max-w-7xl mx-auto w-full relative z-10 pointer-events-none text-center lg:text-left pt-32 md:pt-40">
-                    <div className="font-mono text-accent text-[10px] tracking-[0.2em] uppercase mb-8 flex items-center justify-center lg:justify-start gap-3">
+                <div className="px-6 md:px-20 max-w-7xl mx-auto w-full relative z-10 pointer-events-none pt-52 text-left">
+                    <div className="font-mono text-accent text-[10px] tracking-[0.2em] uppercase mb-8 flex items-center justify-start gap-3">
                         <span className="w-6 h-[1px] bg-accent" /> AEROSPACE DIVISION
                     </div>
                     <div className="mix-blend-screen relative">
-                        <h1 className="font-heading font-extrabold text-[clamp(40px,8vw,120px)] leading-[0.85] text-white uppercase max-w-5xl tracking-tight drop-shadow-2xl mx-auto lg:mx-0">
+                        <h1 className="font-heading font-extrabold text-[clamp(40px,8vw,120px)] leading-[0.85] text-white uppercase max-w-5xl tracking-tight drop-shadow-2xl">
                             <span className="block text-white">Structural Excellence</span>
                             <span className="block text-transparent bg-clip-text bg-gradient-to-r from-[#5A7A96] to-accent">For The Sky.</span>
                         </h1>
                     </div>
-                    <p className="font-body font-light text-xl md:text-2xl text-[#5A7A96] mt-10 max-w-3xl">
+                    <p className="font-body font-light text-xl md:text-2xl text-[#5A7A96] mt-10 max-w-3xl opacity-90">
                         FAR/CS-25 compliant structural solutions from conceptual design through certification.
                     </p>
-                    <div className="flex flex-wrap gap-3 mt-12 pointer-events-auto">
-                        {['FAR/CS-25', 'AS9100', 'CATIA V5', 'ANSYS/NASTRAN'].map((badge, i) => (
-                            <span key={i} className="badge-stagger font-mono text-[9px] border border-[#1A2F42] text-white px-5 py-3 uppercase tracking-[0.2em] bg-[#06101A]/50 backdrop-blur-md">
-                                {badge}
-                            </span>
-                        ))}
-                    </div>
                 </div>
             </section>
 
@@ -148,16 +143,16 @@ export default function AerospacePage() {
             <section className="bg-background relative border-t border-[#1A2F42]">
                 <div className="max-w-[1600px] mx-auto flex flex-col lg:flex-row items-start px-6 lg:px-20 py-32 gap-20">
 
-                    {/* LEFT: Pinned Visual Anchor (JET ENGINE BOX) */}
-                    <div className="w-full lg:w-1/2 sticky top-40 h-[70vh] min-h-[500px] bg-black border border-[#1A2F42] overflow-hidden rounded-sm order-2 lg:order-1 relative group">
+                    {/* LEFT: Pinned Visual Anchor (JET ENGINE BOX) - Responsive Height */}
+                    <div className="w-full lg:w-1/2 lg:sticky lg:top-40 h-[400px] lg:h-[70vh] min-h-[400px] bg-black border border-[#1A2F42] overflow-hidden rounded-sm order-2 lg:order-1 relative group will-change-transform">
                         <InteractiveModels activeSection={activeSection} />
                         <div className="absolute inset-0 bg-gradient-to-t from-[#06101A] via-transparent to-[#06101A]/40 pointer-events-none" />
                         <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCI+PGRlZnM+PHBhdHRlcm4gaWQ9ImdyaWQiIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCIgcGF0dGVyblVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+PHBhdGggZD0iTSA0MCAwIEwgMCAwIDAgNDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0icmdiYSgxNCwgMTA3LCAxNDAsIDAuMSkiIHN0cm9rZS13aWR0aD0iMSIvPjwvcGF0dGVybj48L2RlZnM+PHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsbD0idXJsKCNncmlkKSIvPjwvc3ZnPg==')] opacity-100 pointer-events-none mix-blend-screen" />
 
                         {/* HUD Interactive Overlay */}
                         <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-                            <div className="hud-reticle w-[300px] h-[300px] border border-accent/20 rounded-full border-dashed animate-spin-slow" />
-                            <div className="absolute bottom-10 left-10 font-mono text-[9px] text-accent tracking-[0.3em]">
+                            <div className="hud-reticle w-[240px] h-[240px] md:w-[300px] md:h-[300px] border border-accent/20 rounded-full border-dashed animate-spin-slow opacity-50 md:opacity-100" />
+                            <div className="absolute bottom-6 left-6 md:bottom-10 md:left-10 font-mono text-[8px] md:text-[9px] text-accent tracking-[0.3em]">
                                 SIMULATION_ACTIVE <br /> <span className="text-[#5A7A96]">JET_CORE_LOCKED</span>
                             </div>
                         </div>
@@ -173,7 +168,7 @@ export default function AerospacePage() {
                             { title: "PLM & Configuration", desc: "Managing massive engineering changes (ECR/ECO) seamlessly via enterprise Teamcenter and ENOVIA backbones." },
                             { title: "UAV Defense Platforms", desc: "Maximum lightweight design and rapid validation cycles tailored for specialized autonomous defense platforms." }
                         ].map((service, i) => (
-                            <div key={i} className="scrub-panel opacity-20 transform-origin-left relative pl-10">
+                            <div key={i} className="scrub-panel opacity-20 transform-origin-left relative pl-10 will-change-opacity">
                                 {/* Vertical connection line */}
                                 <div className="absolute left-0 top-0 w-[1px] h-full bg-[#1A2F42]" />
                                 <div className="absolute left-[-4px] top-6 w-2 h-2 bg-accent" />

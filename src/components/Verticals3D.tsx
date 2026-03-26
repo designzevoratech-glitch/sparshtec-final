@@ -1,6 +1,6 @@
 'use client'
 
-import { useRef, useMemo } from 'react'
+import { useRef, useMemo, useState, useEffect } from 'react'
 import { Canvas, useFrame } from '@react-three/fiber'
 import { OrbitControls, Points, PointMaterial } from '@react-three/drei'
 import * as THREE from 'three'
@@ -106,12 +106,28 @@ function DataCloud({ activeSection = 0 }: { activeSection: number }) {
 }
 
 export default function Verticals3D({ activeSection = 0 }: { activeSection?: number }) {
+    const [isInView, setIsInView] = useState(false)
+    const containerRef = useRef<HTMLDivElement>(null)
+
+    useEffect(() => {
+        const observer = new IntersectionObserver(
+            ([entry]) => setIsInView(entry.isIntersecting),
+            { threshold: 0.1 }
+        )
+        if (containerRef.current) observer.observe(containerRef.current)
+        return () => observer.disconnect()
+    }, [])
+
     return (
-        <div className="absolute inset-0 z-0 h-[100%] w-full">
-            <Canvas camera={{ position: [0, 0, 8], fov: 60 }} gl={{ alpha: true }}>
-                <DataCloud activeSection={activeSection} />
-                <OrbitControls enableZoom={false} enablePan={false} autoRotate={false} />
-            </Canvas>
+        <div ref={containerRef} className="absolute inset-0 z-0 h-[100%] w-full">
+            {isInView ? (
+                <Canvas camera={{ position: [0, 0, 8], fov: 60 }} gl={{ alpha: true, powerPreference: 'low-power' }}>
+                    <DataCloud activeSection={activeSection} />
+                    <OrbitControls enableZoom={false} enablePan={false} autoRotate={false} />
+                </Canvas>
+            ) : (
+                <div className="w-full h-full bg-[#06101A]/10" />
+            )}
         </div>
     )
 }
