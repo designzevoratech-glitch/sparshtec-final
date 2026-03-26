@@ -100,7 +100,7 @@ export default function ProductViewer({ url, color }: { url: string, color: stri
             ([entry]) => {
                 setIsInView(entry.isIntersecting)
             },
-            { threshold: 0.1, rootMargin: '200px' }
+            { threshold: 0.01, rootMargin: '200px' }
         )
 
         if (containerRef.current) {
@@ -126,7 +126,7 @@ export default function ProductViewer({ url, color }: { url: string, color: stri
                         antialias: false, 
                         stencil: false, 
                         alpha: true, 
-                        powerPreference: 'low-power',
+                        powerPreference: 'high-performance',
                         precision: 'mediump'
                     }}
                 >

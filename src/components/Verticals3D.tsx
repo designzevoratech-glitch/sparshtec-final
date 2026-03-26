@@ -67,13 +67,12 @@ function DataCloud({ activeSection = 0 }: { activeSection: number }) {
         return p
     }, [])
 
-    // Pick target based on activeSection
     const getTarget = () => {
         switch (activeSection) {
-            case 0: return targetHelix // Mechanical
-            case 1: return targetCylinder // SPM
-            case 2: return targetGrid // Control
-            case 3: return targetSphere // IoT
+            case 0: return targetHelix
+            case 1: return targetCylinder
+            case 2: return targetGrid
+            case 3: return targetSphere
             default: return targetSphere
         }
     }
@@ -82,17 +81,12 @@ function DataCloud({ activeSection = 0 }: { activeSection: number }) {
         if (ref.current && ref.current.geometry.attributes.position) {
             const currentPos = ref.current.geometry.attributes.position.array as Float32Array
             const target = getTarget()
-
-            // Smoothly lerp each particle's current position to its target
             for (let i = 0; i < currentPos.length; i++) {
                 currentPos[i] += (target[i] - currentPos[i]) * 0.05
             }
-
             ref.current.geometry.attributes.position.needsUpdate = true
-
-            // Spin entire cloud
             ref.current.rotation.y += delta * 0.2
-            if (activeSection === 1) ref.current.rotation.x += delta * 1 // Spin fast for cylinder!
+            if (activeSection === 1) ref.current.rotation.x += delta * 1
         }
     })
 
@@ -110,18 +104,19 @@ export default function Verticals3D({ activeSection = 0 }: { activeSection?: num
     const containerRef = useRef<HTMLDivElement>(null)
 
     useEffect(() => {
-        const observer = new IntersectionObserver(
-            ([entry]) => setIsInView(entry.isIntersecting),
-            { threshold: 0.1 }
-        )
+        const observer = new IntersectionObserver(([e]) => setIsInView(e.isIntersecting), { threshold: 0.01, rootMargin: '200px' })
         if (containerRef.current) observer.observe(containerRef.current)
         return () => observer.disconnect()
     }, [])
 
     return (
-        <div ref={containerRef} className="absolute inset-0 z-0 h-[100%] w-full">
+        <div ref={containerRef} className="absolute inset-0 z-0 h-full w-full">
             {isInView ? (
-                <Canvas camera={{ position: [0, 0, 8], fov: 60 }} gl={{ alpha: true, powerPreference: 'low-power' }}>
+                <Canvas 
+                    camera={{ position: [0, 0, 8], fov: 60 }} 
+                    gl={{ alpha: true, antialias: false, powerPreference: 'high-performance', stencil: false }}
+                    dpr={[1, 1.5]}
+                >
                     <DataCloud activeSection={activeSection} />
                     <OrbitControls enableZoom={false} enablePan={false} autoRotate={false} />
                 </Canvas>

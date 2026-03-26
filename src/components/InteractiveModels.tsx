@@ -2,10 +2,10 @@
 
 import { useRef, useMemo, useState, useEffect, Suspense } from 'react'
 import { Canvas, useFrame } from '@react-three/fiber'
-import { OrbitControls, Environment, Float, ContactShadows, Html, useGLTF, Center, Sparkles, BakeShadows } from '@react-three/drei'
+import { OrbitControls, Environment, Float, ContactShadows, Html, useGLTF, Center, BakeShadows } from '@react-three/drei'
 import * as THREE from 'three'
 
-// --- MATERIALS [SENIOR DESIGNER] --- //
+// --- MATERIALS --- //
 
 function useSeniorDesignerMaterials() {
     return useMemo(() => ({
@@ -83,10 +83,10 @@ function RealJetEngine({ activeSection, flashValue }: { activeSection: number, f
         }
         const sectionTime = state.clock.elapsedTime - sectionStartTime.current
 
-        // Scale Calibration - Precision Zoom
+        // Scale Calibration
         let targetScale = 0.0065
-        if (activeSection === 1) targetScale = 0.009 // Centered Structural
-        if (activeSection === 4) targetScale = 0.007 // Lifecycle Zoom
+        if (activeSection === 1) targetScale = 0.009
+        if (activeSection === 4) targetScale = 0.007
 
         groupRef.current.scale.setScalar(targetScale)
         groupRef.current.rotation.y += delta * 0.2
@@ -105,19 +105,22 @@ function RealJetEngine({ activeSection, flashValue }: { activeSection: number, f
                 } else if (activeSection === 2 && flashValue !== undefined) {
                     const materialsArr = Array.isArray(mesh.material) ? mesh.material : [mesh.material]
                     materialsArr.forEach((m: any) => {
-                        m.copy(materials.main); m.transparent = true
+                        m.copy(materials.main)
+                        m.transparent = true
                         if (flashValue > 0.05) m.opacity = THREE.MathUtils.lerp(m.opacity || 0, 1, 0.1)
                         else m.opacity = 0
                     })
                 } else {
                     mesh.material = materials.main
                 }
+                
                 if (!mesh.userData.originalPos) {
                     mesh.userData.originalPos = mesh.position.clone()
                     mesh.userData.explodedPos = mesh.position.clone().add(
                         new THREE.Vector3((Math.random() - 0.5) * 1500, (Math.random() - 0.5) * 1500, (Math.random() - 0.5) * 1500)
                     )
                 }
+                
                 if (activeSection === 3) {
                     const stagger = (mesh.id % 50) * 0.02
                     const t = Math.max(0, Math.min(1, (sectionTime - stagger - 0.5) * 1.5))
@@ -137,28 +140,26 @@ function RealJetEngine({ activeSection, flashValue }: { activeSection: number, f
     )
 }
 
-function CameraRig({ activeSection, isInteracting }: { activeSection: number, isInteracting: boolean }) {
-    const currentLookAt = useRef(new THREE.Vector3(0, 0, 0))
-    useFrame((state) => {
-        if (isInteracting) return
-        let targetPos = new THREE.Vector3(0, 0, 12)
-        let targetLookAt = new THREE.Vector3(0, 0, 0)
-        if (activeSection === 0) targetPos.set(0, 0, 10)
-        // STRUCTURAL ANALYSIS - CENTERED PER REQUEST
-        if (activeSection === 1) { targetPos.set(0, 0, 10); targetLookAt.set(0, 0, 0) }
-        // COMPOSITE DEVELOPMENT - ZOOMED IN PER REQUEST
-        if (activeSection === 2) { targetPos.set(0, 0, 9); targetLookAt.set(0, 0, 0) }
-        // DFA & ASSEMBLY - ZOOMED IN PER REQUEST
-        if (activeSection === 3) { targetPos.set(5, 1, 8); targetLookAt.set(0, 0, 0) }
-        // PLM - ZOOMED IN & CENTERED PER REQUEST
-        if (activeSection === 4) { targetPos.set(0, 1, 8); targetLookAt.set(0, 0, 0) }
-        
-        if (activeSection === 5) { targetPos.set(2, -4, 13); targetLookAt.set(0, 0, 0) }
-        state.camera.position.lerp(targetPos, 0.04)
-        currentLookAt.current.lerp(targetLookAt, 0.04)
-        state.camera.lookAt(currentLookAt.current)
+function DefenseDrone() {
+    const { scene } = useGLTF('/assets/airplane.glb')
+    const groupRef = useRef<THREE.Group>(null)
+    const materials = useSeniorDesignerMaterials()
+    
+    useFrame((state, delta) => {
+        if (groupRef.current) {
+            groupRef.current.rotation.y += delta * 0.4
+            groupRef.current.position.y = Math.sin(state.clock.elapsedTime) * 0.3
+        }
+        scene.traverse((child) => {
+            if ((child as THREE.Mesh).isMesh) (child as THREE.Mesh).material = materials.main
+        })
     })
-    return null
+    
+    return (
+        <group ref={groupRef}>
+            <Center scale={0.12}><primitive object={scene} /></Center>
+        </group>
+    )
 }
 
 function CompositeEngine({ activeSection }: { activeSection: number }) {
@@ -175,18 +176,29 @@ function CompositeEngine({ activeSection }: { activeSection: number }) {
             const p = rockAnimProgress.current
             if (rock1Ref.current && rock2Ref.current) {
                 if (p < 1) {
-                    const d = 15 * (1 - p); rock1Ref.current.position.x = -d; rock2Ref.current.position.x = d
-                    rock1Ref.current.visible = true; rock2Ref.current.visible = true; setFlashEffect(0) 
+                    const d = 15 * (1 - p)
+                    rock1Ref.current.position.x = -d
+                    rock2Ref.current.position.x = d
+                    rock1Ref.current.visible = true
+                    rock2Ref.current.visible = true
+                    setFlashEffect(0) 
                 } else {
                     const fragment = (p - 1) * 10
-                    rock1Ref.current.position.x -= delta * 30; rock2Ref.current.position.x += delta * 30
-                    rock1Ref.current.scale.setScalar(Math.max(0, 1 - fragment * 0.5)); rock2Ref.current.scale.setScalar(Math.max(0, 1 - fragment * 0.5))
+                    rock1Ref.current.position.x -= delta * 30
+                    rock2Ref.current.position.x += delta * 30
+                    rock1Ref.current.scale.setScalar(Math.max(0, 1 - fragment * 0.5))
+                    rock2Ref.current.scale.setScalar(Math.max(0, 1 - fragment * 0.5))
                     if (p > 1.35) setFlashEffect(Math.min(1, (p - 1.35) * 4))
                     else setFlashEffect(0)
-                    if (p > 1.6) { rock1Ref.current.visible = false; rock2Ref.current.visible = false }
+                    if (p > 1.6) {
+                        rock1Ref.current.visible = false
+                        rock2Ref.current.visible = false
+                    }
                 }
             }
-        } else { setFlashEffect(0) }
+        } else {
+            setFlashEffect(0)
+        }
         lastSection.current = activeSection
     })
 
@@ -203,56 +215,81 @@ function CompositeEngine({ activeSection }: { activeSection: number }) {
     )
 }
 
-function DefenseDrone() {
-    const { scene } = useGLTF('/assets/airplane.glb')
-    const groupRef = useRef<THREE.Group>(null)
-    const materials = useSeniorDesignerMaterials()
-    useFrame((state, delta) => {
-        if (groupRef.current) { groupRef.current.rotation.y += delta * 0.4; groupRef.current.position.y = Math.sin(state.clock.elapsedTime) * 0.3 }
-        scene.traverse((child) => { if ((child as THREE.Mesh).isMesh) (child as THREE.Mesh).material = materials.main })
+function CameraRig({ activeSection, isInteracting }: { activeSection: number, isInteracting: boolean }) {
+    const currentLookAt = useRef(new THREE.Vector3(0, 0, 0))
+    useFrame((state) => {
+        if (isInteracting) return
+        let targetPos = new THREE.Vector3(0, 0, 12)
+        let targetLookAt = new THREE.Vector3(0, 0, 0)
+        
+        if (activeSection === 0) targetPos.set(0, 0, 10)
+        if (activeSection === 1) { targetPos.set(0, 0, 10); targetLookAt.set(0, 0, 0) }
+        if (activeSection === 2) { targetPos.set(0, 0, 9); targetLookAt.set(0, 0, 0) }
+        if (activeSection === 3) { targetPos.set(5, 1, 8); targetLookAt.set(0, 0, 0) }
+        if (activeSection === 4) { targetPos.set(0, 1, 8); targetLookAt.set(0, 0, 0) }
+        if (activeSection === 5) { targetPos.set(2, -4, 13); targetLookAt.set(0, 0, 0) }
+        
+        state.camera.position.lerp(targetPos, 0.04)
+        currentLookAt.current.lerp(targetLookAt, 0.04)
+        state.camera.lookAt(currentLookAt.current)
     })
-    return (
-        <group ref={groupRef}>
-            <Center scale={0.12}><primitive object={scene} /></Center>
-        </group>
-    )
+    return null
 }
+
+// --- MAIN COMPONENT --- //
 
 export default function InteractiveModels({ activeSection }: { activeSection: number }) {
     const [isInView, setIsInView] = useState(false)
     const containerRef = useRef<HTMLDivElement>(null)
 
     useEffect(() => {
-        const observer = new IntersectionObserver(([e]) => setIsInView(e.isIntersecting), { threshold: 0.1 })
+        const observer = new IntersectionObserver(([e]) => setIsInView(e.isIntersecting), { 
+            threshold: 0.01, 
+            rootMargin: '200px' 
+        })
         if (containerRef.current) observer.observe(containerRef.current)
         return () => observer.disconnect()
     }, [])
 
     const [isInteracting, setIsInteracting] = useState(false)
     const interactionTimeout = useRef<NodeJS.Timeout | null>(null)
-    const handleInteractionStart = () => { setIsInteracting(true); if (interactionTimeout.current) clearTimeout(interactionTimeout.current) }
-    const handleInteractionEnd = () => { interactionTimeout.current = setTimeout(() => setIsInteracting(false), 2000) }
+    const handleInteractionStart = () => {
+        setIsInteracting(true)
+        if (interactionTimeout.current) clearTimeout(interactionTimeout.current)
+    }
+    const handleInteractionEnd = () => {
+        interactionTimeout.current = setTimeout(() => setIsInteracting(false), 2000)
+    }
 
     return (
-        <div ref={containerRef} className="absolute inset-0 z-0 h-[100%] w-full bg-[#000000]">
+        <div ref={containerRef} className="absolute inset-0 z-0 h-full w-full bg-[#000000]">
             {isInView ? (
                 <Canvas 
                     camera={{ position: [0, 0, 12], fov: 45 }} 
                     gl={{ 
                         alpha: true, 
-                        antialias: false, // Disabled for performance on complex models
-                        powerPreference: 'low-power', // Priority on stability
+                        antialias: false, 
+                        powerPreference: 'high-performance', 
                         stencil: false,
                         depth: true,
                     }}
-                    dpr={[1, 1.5]} // Capped for performance
+                    dpr={[1, 1.5]}
                 >
                     <Environment preset="studio" />
                     <ambientLight intensity={0.5} />
                     <directionalLight position={[5, 10, 5]} intensity={1} color="#FFF5E0" />
                     <spotLight position={[0, 15, 0]} angle={0.25} penumbra={1} intensity={1500} color="#FFE5B4" castShadow />
+                    
                     <CameraRig activeSection={activeSection} isInteracting={isInteracting} />
-                    <OrbitControls enableZoom={true} enablePan={true} makeDefault dampingFactor={0.05} onStart={handleInteractionStart} onEnd={handleInteractionEnd} />
+                    
+                    <OrbitControls 
+                        enableZoom={true} 
+                        enablePan={true} 
+                        makeDefault 
+                        dampingFactor={0.05} 
+                        onStart={handleInteractionStart} 
+                        onEnd={handleInteractionEnd} 
+                    />
                     
                     <Suspense fallback={<Html center><div className="text-accent font-mono text-[8px] animate-pulse">OPTIMIZING_GEOMETRY...</div></Html>}>
                         <Float speed={2} rotationIntensity={0.1} floatIntensity={0.1}>

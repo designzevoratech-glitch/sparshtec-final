@@ -40,18 +40,19 @@ export default function Manufacturing3D() {
     const containerRef = useRef<HTMLDivElement>(null)
 
     useEffect(() => {
-        const observer = new IntersectionObserver(
-            ([entry]) => setIsInView(entry.isIntersecting),
-            { threshold: 0.1 }
-        )
+        const observer = new IntersectionObserver(([e]) => setIsInView(e.isIntersecting), { threshold: 0.01, rootMargin: '200px' })
         if (containerRef.current) observer.observe(containerRef.current)
         return () => observer.disconnect()
     }, [])
 
     return (
-        <div ref={containerRef} className="absolute inset-0 z-0 h-[100%] w-full">
+        <div ref={containerRef} className="absolute inset-0 z-0 h-full w-full">
             {isInView ? (
-                <Canvas camera={{ position: [5, 5, 5], fov: 45 }} gl={{ alpha: true, powerPreference: 'low-power' }}>
+                <Canvas 
+                    camera={{ position: [5, 5, 5], fov: 45 }} 
+                    gl={{ alpha: true, antialias: false, powerPreference: 'high-performance', stencil: false }}
+                    dpr={[1, 1.5]}
+                >
                     <ambientLight intensity={0.5} />
                     <directionalLight position={[10, 10, 5]} intensity={1.5} color="#EDF2F8" />
                     <MfgGeometry />

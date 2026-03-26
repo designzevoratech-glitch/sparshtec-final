@@ -144,7 +144,7 @@ export default function AerospacePage() {
                 <div className="max-w-[1600px] mx-auto flex flex-col lg:flex-row items-start px-6 lg:px-20 py-32 gap-20">
 
                     {/* LEFT: Pinned Visual Anchor (JET ENGINE BOX) - Responsive Height */}
-                    <div className="w-full lg:w-1/2 lg:sticky lg:top-40 h-[400px] lg:h-[70vh] min-h-[400px] bg-black border border-[#1A2F42] overflow-hidden rounded-sm order-2 lg:order-1 relative group will-change-transform">
+                    <div className="w-full lg:w-1/2 sticky top-[72px] lg:top-40 h-[300px] md:h-[400px] lg:h-[70vh] min-h-[300px] bg-black border border-[#1A2F42] overflow-hidden rounded-sm order-1 lg:order-1 relative group will-change-transform z-40 shadow-2xl">
                         <InteractiveModels activeSection={activeSection} />
                         <div className="absolute inset-0 bg-gradient-to-t from-[#06101A] via-transparent to-[#06101A]/40 pointer-events-none" />
                         <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCI+PGRlZnM+PHBhdHRlcm4gaWQ9ImdyaWQiIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCIgcGF0dGVyblVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+PHBhdGggZD0iTSA0MCAwIEwgMCAwIDAgNDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0icmdiYSgxNCwgMTA3LCAxNDAsIDAuMSkiIHN0cm9rZS13aWR0aD0iMSIvPjwvcGF0dGVybj48L2RlZnM+PHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsbD0idXJsKCNncmlkKSIvPjwvc3ZnPg==')] opacity-100 pointer-events-none mix-blend-screen" />
@@ -159,7 +159,7 @@ export default function AerospacePage() {
                     </div>
 
                     {/* RIGHT: Scrolling Data Nodes */}
-                    <div className="w-full lg:w-1/2 pt-10 lg:pt-40 lg:pb-80 flex flex-col gap-80 order-1 lg:order-2">
+                    <div className="w-full lg:w-1/2 pt-10 lg:pt-40 lg:pb-80 flex flex-col gap-80 order-2 lg:order-2">
                         {[
                             { title: "Primary Structure Design", desc: "Wing, fuselage, empennage design using CATIA V5, strictly adhering to FAR/CS-25 standard architectures." },
                             { title: "Structural Analysis", desc: "Complex static, fatigue, and damage tolerance validation using ANSYS and NASTRAN for infinite lifecycle limits." },

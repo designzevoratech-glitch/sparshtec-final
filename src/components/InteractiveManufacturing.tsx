@@ -239,20 +239,20 @@ export default function InteractiveManufacturing({ activeSection }: { activeSect
     const containerRef = useRef<HTMLDivElement>(null)
 
     useEffect(() => {
-        const observer = new IntersectionObserver(([e]) => setIsInView(e.isIntersecting), { threshold: 0.1 })
+        const observer = new IntersectionObserver(([e]) => setIsInView(e.isIntersecting), { threshold: 0.01, rootMargin: '200px' })
         if (containerRef.current) observer.observe(containerRef.current)
         return () => observer.disconnect()
     }, [])
 
     return (
-        <div ref={containerRef} className="absolute inset-0 z-0 h-[100%] w-full bg-[#06101A]">
+        <div ref={containerRef} className="absolute inset-0 z-0 h-full w-full bg-[#06101A]">
             {isInView ? (
                 <Canvas 
                     camera={{ position: [2, 1, 5], fov: 45 }} 
                     gl={{ 
                         alpha: true, 
                         antialias: false, 
-                        powerPreference: 'low-power',
+                        powerPreference: 'high-performance',
                         stencil: false,
                         depth: true
                     }}

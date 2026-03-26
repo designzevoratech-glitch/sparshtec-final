@@ -90,7 +90,7 @@ export default function ManufacturingPage() {
                 <div className="max-w-[1600px] mx-auto flex flex-col lg:flex-row items-start px-6 lg:px-20 py-32 gap-20">
 
                     {/* LEFT: Pinned Visual Anchor (HUD) - Responsive Height */}
-                    <div className="w-full lg:w-1/2 lg:sticky lg:top-40 h-[400px] lg:h-[70vh] min-h-[400px] bg-black border border-[#1A2F42] overflow-hidden rounded-sm order-2 lg:order-1 relative group shadow-2xl will-change-transform">
+                    <div className="w-full lg:w-1/2 sticky top-[72px] lg:top-40 h-[300px] md:h-[400px] lg:h-[70vh] min-h-[300px] bg-black border border-[#1A2F42] overflow-hidden rounded-sm order-1 lg:order-1 relative group shadow-2xl will-change-transform z-40">
 
                         <InteractiveManufacturing activeSection={activeSection} />
 
@@ -109,7 +109,7 @@ export default function ManufacturingPage() {
                     </div>
 
                     {/* RIGHT: Scrolling Data Nodes */}
-                    <div className="w-full lg:w-1/2 pt-10 lg:pt-40 lg:pb-80 flex flex-col gap-40 order-1 lg:order-2">
+                    <div className="w-full lg:w-1/2 pt-10 lg:pt-40 lg:pb-80 flex flex-col gap-40 order-2 lg:order-2">
 
                         {/* Node 1: Components and SPM */}
                         <div className="scrub-panel opacity-20 scale-95 transform-origin-left relative pl-10 will-change-opacity">

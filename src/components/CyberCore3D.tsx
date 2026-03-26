@@ -63,18 +63,19 @@ export default function CyberCore3D() {
     useEffect(() => {
         const observer = new IntersectionObserver(
             ([entry]) => setIsInView(entry.isIntersecting),
-            { threshold: 0.1 }
+            { threshold: 0.01, rootMargin: '200px' }
         )
         if (containerRef.current) observer.observe(containerRef.current)
         return () => observer.disconnect()
     }, [])
 
     return (
-        <div ref={containerRef} className="absolute inset-0 z-0 h-[100%] w-full">
+        <div ref={containerRef} className="absolute inset-0 z-0 h-full w-full">
             {isInView ? (
                 <Canvas
                     camera={{ position: [0, 0, 8], fov: 45 }}
-                    gl={{ alpha: true, antialias: true, powerPreference: 'low-power' }}
+                    gl={{ alpha: true, antialias: false, powerPreference: 'high-performance', stencil: false }}
+                    dpr={[1, 1.5]}
                 >
                     {/* Setup dark cinematic lighting */}
                     <ambientLight intensity={0.2} />
